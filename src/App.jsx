@@ -7,7 +7,6 @@ import {
   CreditCard,
   Sun,
   Moon,
-  Shield,
   CheckCircle2,
   Clock,
   Play,
@@ -20,12 +19,11 @@ import {
   Download,
   Phone,
   Mail,
-  WifiOff,
-  Sparkles,
   Bookmark,
   UserPlus,
   ArrowUp,
   ChevronRight,
+  ArrowUpRight,
 } from 'lucide-react';
 import {
   POLICE_PLANS,
@@ -80,7 +78,6 @@ export default function App() {
   const [bookmarks, setBookmarks] = useState(() => loadJson('bp_bookmarks', []));
   const [examHistory, setExamHistory] = useState(() => loadJson('bp_history', []));
 
-  // Filters
   const [lawFilter, setLawFilter] = useState('সব');
   const [lawQuery, setLawQuery] = useState('');
   const [yearFilter, setYearFilter] = useState('সব');
@@ -88,11 +85,9 @@ export default function App() {
   const [revealed, setRevealed] = useState({});
   const [picked, setPicked] = useState({});
 
-  // Flashcard
   const [cardIdx, setCardIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
-  // Timed Exam
   const [examActive, setExamActive] = useState(false);
   const [examSubmitted, setExamSubmitted] = useState(false);
   const [examQs, setExamQs] = useState([]);
@@ -100,7 +95,6 @@ export default function App() {
   const [examTime, setExamTime] = useState(0);
   const [negEnabled, setNegEnabled] = useState(false);
 
-  // Modals
   const [checkoutPlan, setCheckoutPlan] = useState(null);
   const [showPdf, setShowPdf] = useState(false);
 
@@ -218,45 +212,53 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const progressPct = Math.round((checked.length / POLICE_CHECKLIST.length) * 100);
+
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden pb-20 md:pb-8">
+    <div className="flex min-h-screen flex-col overflow-x-hidden">
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
 
-      {/* Modern Clean Header */}
-      <header className="no-print sticky top-0 z-30 border-b border-slate-200/70 bg-white/90 shadow-xs backdrop-blur-lg dark:border-slate-800/80 dark:bg-[#091224]/90">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+      {/* Calm Editorial Top Bar */}
+      <header className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0e1628]">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
           <button onClick={() => go('home')} className="flex items-center gap-2.5 text-left focus:outline-none">
-            <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-10 w-10 rounded-xl shadow-md ring-1 ring-amber-400/30" />
+            <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-9 w-9 rounded-lg object-cover ring-1 ring-slate-200 dark:ring-slate-700" />
             <div>
-              <h1 className="text-base font-bold leading-none text-slate-900 sm:text-lg dark:text-white">
-                পুলিশ প্রস্তুতি <span className="text-amber-500">প্রো</span>
+              <h1 className="text-[15px] font-bold leading-none text-slate-900 sm:text-base dark:text-white">
+                পুলিশ প্রস্তুতি প্রো
               </h1>
-              <p className="mt-1 flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                <WifiOff className="h-2.5 w-2.5" /> নিয়োগ · পদোন্নতি · অফলাইন
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                নিয়োগ ও পদোন্নতি সহায়ক
               </p>
             </div>
           </button>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/80 p-1 md:flex dark:border-slate-700/80 dark:bg-slate-800/80">
-            {NAV.map((n) => (
-              <button
-                key={n.id}
-                onClick={() => go(n.id)}
-                className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
-                  tab === n.id
-                    ? 'bg-[#0b1f3a] text-amber-300 shadow-sm dark:bg-amber-400 dark:text-slate-950'
-                    : 'text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
-                }`}
-              >
-                {n.label}
-              </button>
-            ))}
+          {/* Underlined Editorial Desktop Nav */}
+          <nav className="hidden h-full items-center gap-6 md:flex">
+            {NAV.map((n) => {
+              const active = tab === n.id;
+              return (
+                <button
+                  key={n.id}
+                  onClick={() => go(n.id)}
+                  className={`relative flex h-full items-center text-sm font-semibold transition ${
+                    active
+                      ? 'text-[#0e2444] dark:text-amber-400'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  }`}
+                >
+                  {n.label}
+                  {active && (
+                    <span className="absolute right-0 bottom-0 left-0 h-0.5 bg-[#0e2444] dark:bg-amber-400" />
+                  )}
+                </button>
+              );
+            })}
           </nav>
 
           <button
             onClick={() => setDark(!dark)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition hover:border-amber-400 hover:text-amber-500 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             aria-label="থিম পরিবর্তন"
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -264,101 +266,133 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main View Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-5 px-4 py-5">
-        {/* HOME */}
+      {/* Main Content */}
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6 sm:py-8">
+        {/* HOME — Editorial Companion Layout */}
         {tab === 'home' && (
           <>
-            <section className="rounded-3xl bg-gradient-to-br from-[#071529] via-[#0b1f3a] to-[#1e3a8a] p-6 text-white shadow-lg">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold text-amber-300">
-                  <Shield className="h-3.5 w-3.5" /> BD বিভাগীয় পদোন্নতি প্রস্তুতি
-                </span>
-                <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-xs font-bold text-emerald-300">
-                  বাকি পরীক্ষা: {access.remainingExams}টি
-                </span>
-              </div>
-              <h2 className="mt-4 text-2xl font-bold leading-snug sm:text-3xl">
-                পুলিশ <span className="text-amber-300">নিয়োগ ও পদোন্নতির</span> সম্পূর্ণ প্রস্তুতি এক অ্যাপে
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-blue-100">
-                TRC কনস্টেবল, ক্যাডেট SI, সার্জেন্ট ও ASP নিয়োগ যোগ্যতা/মডেল টেস্ট এবং কনস্টেবল → এএসআই → এসআই → ইন্সপেক্টর বিভাগীয় পরীক্ষার PRB, CrPC, পেনাল কোড, বিপি ফর্ম ও ড্রাফটিং।
-              </p>
-              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
-                <button
-                  onClick={() => go('recruit')}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-md hover:brightness-110"
-                >
-                  <UserPlus className="h-4 w-4" /> নিয়োগ প্রস্তুতি ও যোগ্যতা
-                </button>
-                <button
-                  onClick={startExam}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
-                >
-                  <Play className="h-4 w-4" /> পদোন্নতি MCQ পরীক্ষা দিন
-                </button>
-                <button
-                  onClick={() => go('draft')}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
-                >
-                  <FileText className="h-4 w-4" /> ড্রাফটিং ও PDF
-                </button>
-              </div>
-            </section>
-
-            {/* Daily Section Spotlight */}
-            <section className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
-              <div className="flex items-center justify-between text-xs font-bold">
-                <span className="text-amber-800 dark:text-amber-300">★ আজকের কমন ধারা</span>
-                <span className="rounded bg-blue-100 px-2 py-0.5 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">
-                  {dailySection.law} · {dailySection.ref}
-                </span>
-              </div>
-              <h3 className="mt-1.5 text-base font-bold text-slate-900 dark:text-white">{dailySection.title}</h3>
-              <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{dailySection.note}</p>
-            </section>
-
-            {/* Rank Cards */}
-            <section className="grid gap-3 md:grid-cols-3">
-              {RANKS.map((r) => (
-                <div
-                  key={r.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-                >
-                  <span className="rounded bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">
-                    {r.short}
-                  </span>
-                  <h3 className="mt-2 text-base font-bold text-slate-900 dark:text-white">{r.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{r.focus}</p>
+            <section className="grid gap-5 lg:grid-cols-12">
+              {/* Main Calm Navy Overview Panel */}
+              <div className="flex flex-col justify-between rounded-2xl bg-[#0e2444] p-6 text-white lg:col-span-8 sm:p-8">
+                <div>
+                  <p className="text-xs font-medium text-amber-300">বাংলাদেশ পুলিশ ক্যারিয়ার ও পরীক্ষা প্রস্তুতি</p>
+                  <h2 className="mt-2 text-2xl font-bold leading-snug sm:text-3xl">
+                    নিয়োগ থেকে পদোন্নতি — সব প্রস্তুতি গুছিয়ে এক জায়গায়
+                  </h2>
+                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-200">
+                    TRC কনস্টেবল, ক্যাডেট SI, সার্জেন্ট ও ASP নিয়োগের ম্যানুয়াল যোগ্যতা যাচাই এবং বিভাগীয় পদোন্নতি পরীক্ষার PRB, CrPC, পেনাল কোড, বিপি ফর্ম ও ড্রাফটিং।
+                  </p>
                 </div>
-              ))}
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <button
+                    onClick={startExam}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#c88a14] px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-[#d8981c]"
+                  >
+                    <Play className="h-4 w-4" /> পদোন্নতি পরীক্ষা শুরু
+                  </button>
+                  <button
+                    onClick={() => go('recruit')}
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    যোগ্যতা যাচাই করুন <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div className="mt-7 grid grid-cols-3 gap-4 border-t border-white/15 pt-5 text-xs">
+                  <div>
+                    <p className="font-mono text-xl font-bold text-white">{access.remainingExams}</p>
+                    <p className="text-slate-300">বাকি পরীক্ষা</p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-xl font-bold text-white">{progressPct}%</p>
+                    <p className="text-slate-300">চেকলিস্ট সম্পন্ন</p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-xl font-bold text-white">{bookmarks.length}</p>
+                    <p className="text-slate-300">সংরক্ষিত প্রশ্ন</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Daily Section + Quick Access */}
+              <div className="flex flex-col gap-4 lg:col-span-4">
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#11192b]">
+                  <p className="text-[11px] font-semibold text-[#b47b0e] dark:text-amber-400">আজকের গুরুত্বপূর্ণ ধারা</p>
+                  <h3 className="mt-1.5 text-base font-bold text-slate-900 dark:text-white">
+                    {dailySection.law} · {dailySection.ref}
+                  </h3>
+                  <p className="mt-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300">{dailySection.title}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{dailySection.note}</p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  {[
+                    { label: 'নিয়োগ যাচাই', id: 'recruit', icon: UserPlus },
+                    { label: 'বিগত প্রশ্ন', id: 'exam', icon: BookOpen },
+                    { label: 'বিপি ফর্ম', id: 'law', icon: Scale },
+                    { label: 'ড্রাফটিং ও PDF', id: 'draft', icon: FileText },
+                  ].map((q) => {
+                    const Icon = q.icon;
+                    return (
+                      <button
+                        key={q.id}
+                        onClick={() => go(q.id)}
+                        className="flex flex-col items-start gap-2 rounded-xl border border-slate-200 bg-white p-3.5 text-left transition hover:border-[#0e2444] dark:border-slate-800 dark:bg-[#11192b] dark:hover:border-amber-400"
+                      >
+                        <Icon className="h-4 w-4 text-[#0e2444] dark:text-amber-400" />
+                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{q.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </section>
 
-            {/* Study Progress Checklist */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">প্রস্তুতি চেকলিস্ট</h3>
-                <span className="font-mono text-xs font-bold text-blue-700 dark:text-amber-400">
+            {/* Clean Editorial Promotion Ranks */}
+            <section className="space-y-3">
+              <div className="flex items-end justify-between">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">বিভাগীয় পদোন্নতি ট্র্যাক</h2>
+                <button onClick={() => go('exam')} className="text-xs font-semibold text-[#0e2444] hover:underline dark:text-amber-400">
+                  সব প্রশ্ন দেখুন →
+                </button>
+              </div>
+              <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white md:grid md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-[#11192b]">
+                {RANKS.map((r) => (
+                  <div key={r.id} className="p-5">
+                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{r.short}</p>
+                    <h3 className="mt-1 text-base font-bold text-slate-900 dark:text-white">{r.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{r.focus}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Clean Study Checklist */}
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#11192b]">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900 dark:text-white">প্রস্তুতি চেকলিস্ট</h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">আপনার পড়া অধ্যায়গুলো টিক দিয়ে অগ্রগতি রাখুন</p>
+                </div>
+                <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-200">
                   {checked.length}/{POLICE_CHECKLIST.length}
                 </span>
               </div>
-              <div className="mb-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                <div
-                  className="h-full rounded-full bg-emerald-500 transition-all"
-                  style={{ width: `${Math.round((checked.length / POLICE_CHECKLIST.length) * 100)}%` }}
-                />
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div className="h-full rounded-full bg-emerald-600 transition-all" style={{ width: `${progressPct}%` }} />
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 {POLICE_CHECKLIST.map((item) => {
                   const done = checked.includes(item.id);
                   return (
                     <button
                       key={item.id}
                       onClick={() => toggleCheck(item.id)}
-                      className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-semibold transition sm:text-sm ${
+                      className={`flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition sm:text-sm ${
                         done
-                          ? 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200'
-                          : 'border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200'
+                          ? 'border-emerald-200 bg-emerald-50/60 text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/20 dark:text-emerald-200'
+                          : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-200'
                       }`}
                     >
                       <CheckCircle2 className={`h-4 w-4 shrink-0 ${done ? 'text-emerald-600' : 'text-slate-300 dark:text-slate-600'}`} />
@@ -368,11 +402,6 @@ export default function App() {
                 })}
               </div>
             </section>
-
-            {/* Play Store Policy-Safe Disclaimer */}
-            <p className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-[11px] leading-relaxed text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-              <strong>দাবিত্যাগ:</strong> এটি একটি স্বাধীন শিক্ষামূলক প্রস্তুতি অ্যাপ। বাংলাদেশ পুলিশ বা কোনো সরকারি দপ্তরের সাথে এটি সরাসরি সংশ্লিষ্ট নয়। চূড়ান্ত পরীক্ষার সিলেবাস ও নম্বর বণ্টনের জন্য পুলিশ সদর দপ্তর (PHQ)-এর সর্বশেষ বিজ্ঞপ্তি অনুসরণ করুন।
-            </p>
           </>
         )}
 
@@ -381,10 +410,10 @@ export default function App() {
 
         {/* EXAM TAB */}
         {tab === 'exam' && (
-          <div className="space-y-4">
+          <div className="space-y-5">
             {examActive ? (
-              <div className="space-y-4 rounded-2xl border border-blue-200 bg-white p-5 shadow-sm dark:border-blue-900/50 dark:bg-slate-900">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+              <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#11192b]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
                   <div>
                     <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                       MCQ পরীক্ষা ({examQs.length} প্রশ্ন)
@@ -393,13 +422,13 @@ export default function App() {
                   </div>
                   <div className="flex items-center gap-2">
                     {!examSubmitted && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 font-mono text-sm font-bold text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 font-mono text-sm font-bold text-slate-800 dark:bg-slate-800 dark:text-slate-200">
                         <Clock className="h-4 w-4" /> {fmtTime(examTime)}
                       </span>
                     )}
                     <button
                       onClick={() => setExamActive(false)}
-                      className="rounded-lg border border-slate-200 px-3 py-1 text-xs font-bold text-slate-600 dark:border-slate-700 dark:text-slate-300"
+                      className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:text-slate-300"
                     >
                       বন্ধ
                     </button>
@@ -407,37 +436,31 @@ export default function App() {
                 </div>
 
                 {examSubmitted && (
-                  <div className={`rounded-2xl p-4 ${examStats.passed ? 'bg-emerald-50 dark:bg-emerald-950/30' : 'bg-rose-50 dark:bg-rose-950/30'}`}>
+                  <div className={`rounded-xl border p-4 ${examStats.passed ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-900 dark:bg-emerald-950/25' : 'border-rose-200 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/25'}`}>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5">
-                        <Award className={`h-8 w-8 ${examStats.passed ? 'text-emerald-600' : 'text-rose-600'}`} />
+                        <Award className={`h-7 w-7 ${examStats.passed ? 'text-emerald-600' : 'text-rose-600'}`} />
                         <div>
-                          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                            {examStats.passed ? 'অভিনন্দন! উত্তীর্ণ হয়েছেন' : 'আরও অনুশীলন প্রয়োজন'}
+                          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                            {examStats.passed ? 'অভিনন্দন, আপনি উত্তীর্ণ হয়েছেন' : 'আরও অনুশীলন প্রয়োজন'}
                           </h3>
                           <p className="text-xs text-slate-600 dark:text-slate-300">
-                            স্কোর: <strong>{examStats.score}/{examQs.length}</strong> · সঠিক: {examStats.correct} · ভুল: {examStats.wrong} · বাকি: {examStats.skipped} · ({examStats.pct}%)
+                            স্কোর: <strong>{examStats.score}/{examQs.length}</strong> · সঠিক: {examStats.correct} · ভুল: {examStats.wrong} · বাকি: {examStats.skipped} ({examStats.pct}%)
                           </p>
                         </div>
                       </div>
-                      <button
-                        onClick={startExam}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-4 py-2 text-xs font-bold text-white"
-                      >
+                      <button onClick={startExam} className="inline-flex items-center gap-1.5 rounded-lg bg-[#0e2444] px-4 py-2 text-xs font-bold text-white">
                         <RotateCcw className="h-3.5 w-3.5" /> {access.remainingExams > 0 ? 'আবার দিন' : '৳৪৯ প্যাক নিন'}
                       </button>
                     </div>
                   </div>
                 )}
 
-                <div className="space-y-3">
+                <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {examQs.map((q, i) => (
-                    <div key={q.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
-                      <div className="flex gap-2 text-[10px] font-bold">
-                        <span className="rounded bg-blue-100 px-2 py-0.5 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">{q.law}</span>
-                        <span className="rounded bg-amber-100 px-2 py-0.5 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">{q.year}</span>
-                      </div>
-                      <p className="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">
+                    <div key={q.id} className="py-4">
+                      <p className="text-[11px] font-medium text-slate-500">{q.law} · {q.year}</p>
+                      <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">
                         {i + 1}. {q.question}
                       </p>
                       <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
@@ -450,23 +473,23 @@ export default function App() {
                               key={oi}
                               disabled={examSubmitted}
                               onClick={() => setExamAns((a) => ({ ...a, [q.id]: oi }))}
-                              className={`rounded-xl border px-3 py-2 text-left text-sm font-medium ${
+                              className={`rounded-lg border px-3 py-2 text-left text-sm transition ${
                                 ok
-                                  ? 'border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200'
+                                  ? 'border-emerald-500 bg-emerald-50 font-semibold text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200'
                                   : bad
-                                  ? 'border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200'
+                                  ? 'border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/30 dark:text-rose-200'
                                   : sel
-                                  ? 'border-blue-600 bg-blue-50 text-blue-900 dark:bg-blue-950/40 dark:text-blue-200'
-                                  : 'border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                                  ? 'border-[#0e2444] bg-slate-100 font-semibold text-slate-900 dark:border-amber-400 dark:bg-slate-800 dark:text-white'
+                                  : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                               }`}
                             >
-                              <strong className="mr-1">{OPT[oi]})</strong> {opt}
+                              <strong className="mr-1.5">{OPT[oi]})</strong> {opt}
                             </button>
                           );
                         })}
                       </div>
                       {examSubmitted && (
-                        <p className="mt-2 rounded-lg bg-blue-50 p-2.5 text-xs text-blue-950 dark:bg-blue-950/30 dark:text-blue-100">
+                        <p className="mt-2 rounded-lg bg-slate-100 p-2.5 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                           {q.explanation}
                         </p>
                       )}
@@ -475,43 +498,45 @@ export default function App() {
                 </div>
 
                 {!examSubmitted && (
-                  <button onClick={submitExam} className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white">
+                  <button onClick={submitExam} className="w-full rounded-lg bg-emerald-600 py-3 text-sm font-bold text-white hover:bg-emerald-700">
                     উত্তরপত্র সাবমিট করুন
                   </button>
                 )}
               </div>
             ) : (
               <>
-                <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#11192b]">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                        বিগত প্যাটার্ন প্রশ্নব্যাংক ({filteredMcqs.length}টি)
+                      <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                        পদোন্নতি প্রশ্নব্যাংক ({filteredMcqs.length}টি)
                       </h2>
                       <p className="text-xs text-slate-500">
-                        বাকি ক্রেডিট: <strong>{access.remainingExams}টি</strong> (প্রথম ১টি ফ্রি · এরপর ৳৪৯-এ ১০টি)
+                        বাকি ক্রেডিট: <strong className="text-slate-800 dark:text-white">{access.remainingExams}টি</strong> · প্রথম ১টি ফ্রি, এরপর ৳৪৯-এ ১০টি পরীক্ষা
                       </p>
                     </div>
                     <button
                       onClick={startExam}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-sm"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0e2444] px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110 dark:bg-amber-400 dark:text-slate-950"
                     >
                       <Play className="h-4 w-4" /> {access.remainingExams > 0 ? 'পরীক্ষা শুরু' : '৳৪৯ প্যাক নিন'}
                     </button>
                   </div>
 
-                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                    <input type="checkbox" checked={negEnabled} onChange={(e) => setNegEnabled(e.target.checked)} className="rounded" />
-                    নেগেটিভ মার্কিং চালু করুন (-০.২৫)
-                  </label>
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+                      <input type="checkbox" checked={negEnabled} onChange={(e) => setNegEnabled(e.target.checked)} className="rounded" />
+                      নেগেটিভ মার্কিং (-০.২৫)
+                    </label>
+                  </div>
 
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-800">
                     {YEAR_FILTERS.map((y) => (
                       <button
                         key={y}
                         onClick={() => setYearFilter(y)}
-                        className={`rounded-full px-3 py-1 text-xs font-bold ${
-                          yearFilter === y ? 'bg-[#0b1f3a] text-amber-300 dark:bg-amber-400 dark:text-slate-950' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                        className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
+                          yearFilter === y ? 'bg-[#0e2444] text-white dark:bg-amber-400 dark:text-slate-950' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
                         }`}
                       >
                         {y}
@@ -523,8 +548,8 @@ export default function App() {
                       <button
                         key={r}
                         onClick={() => setRankFilter(r)}
-                        className={`rounded-full px-3 py-1 text-xs font-bold ${
-                          rankFilter === r ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                        className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
+                          rankFilter === r ? 'bg-[#c88a14] text-slate-950' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
                         }`}
                       >
                         {r}
@@ -534,102 +559,102 @@ export default function App() {
                 </div>
 
                 {examHistory.length > 0 && (
-                  <div className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900">
-                    <span className="font-bold text-slate-600 dark:text-slate-300">সাম্প্রতিক ফলাফল:</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+                    <span className="font-semibold">সাম্প্রতিক স্কোর:</span>
                     {examHistory.slice(0, 4).map((h, i) => (
-                      <span key={i} className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                      <span key={i} className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono dark:border-slate-700 dark:bg-slate-900">
                         {h.score}/{h.total} ({h.pct}%)
                       </span>
                     ))}
                   </div>
                 )}
 
-                {filteredMcqs.map((q, idx) => {
-                  const open = !!revealed[q.id];
-                  const chosen = picked[q.id];
-                  const saved = bookmarks.includes(q.id);
-                  return (
-                    <div key={q.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
-                          <span className="rounded bg-blue-100 px-2 py-0.5 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">{q.law}</span>
-                          <span className="rounded bg-amber-100 px-2 py-0.5 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">{q.year}</span>
-                          <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{q.rank}</span>
+                <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#11192b]">
+                  {filteredMcqs.map((q, idx) => {
+                    const open = !!revealed[q.id];
+                    const chosen = picked[q.id];
+                    const saved = bookmarks.includes(q.id);
+                    return (
+                      <div key={q.id} className="p-4 sm:p-5">
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                            {q.law} · {q.year} · {q.rank}
+                          </p>
+                          <button onClick={() => toggleBookmark(q.id)} className={saved ? 'text-[#c88a14]' : 'text-slate-400 hover:text-slate-600'}>
+                            <Bookmark className={`h-4 w-4 ${saved ? 'fill-current' : ''}`} />
+                          </button>
                         </div>
-                        <button onClick={() => toggleBookmark(q.id)} className={saved ? 'text-amber-500' : 'text-slate-400'}>
-                          <Bookmark className={`h-4 w-4 ${saved ? 'fill-current' : ''}`} />
+                        <h3 className="mt-1 text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+                          {idx + 1}. {q.question}
+                        </h3>
+                        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                          {q.options.map((opt, oi) => {
+                            const show = open || chosen !== undefined;
+                            const ok = oi === q.answer;
+                            const bad = chosen === oi && !ok;
+                            return (
+                              <button
+                                key={oi}
+                                onClick={() => {
+                                  setPicked((p) => ({ ...p, [q.id]: oi }));
+                                  setRevealed((r) => ({ ...r, [q.id]: true }));
+                                }}
+                                className={`rounded-lg border px-3 py-2 text-left text-sm transition ${
+                                  show && ok
+                                    ? 'border-emerald-500 bg-emerald-50 font-semibold text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200'
+                                    : bad
+                                    ? 'border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/30 dark:text-rose-200'
+                                    : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                                }`}
+                              >
+                                <strong className="mr-1.5">{OPT[oi]})</strong> {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <button
+                          onClick={() => setRevealed((r) => ({ ...r, [q.id]: !r[q.id] }))}
+                          className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-[#0e2444] hover:underline dark:text-amber-400"
+                        >
+                          {open ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                          {open ? 'ব্যাখ্যা লুকান' : 'উত্তর ও ব্যাখ্যা'}
                         </button>
+                        {open && (
+                          <p className="mt-2 rounded-lg bg-slate-100 p-3 text-xs leading-relaxed text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            {q.explanation}
+                          </p>
+                        )}
                       </div>
-                      <h3 className="mt-2 text-sm font-bold text-slate-900 sm:text-base dark:text-white">
-                        {idx + 1}. {q.question}
-                      </h3>
-                      <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-                        {q.options.map((opt, oi) => {
-                          const show = open || chosen !== undefined;
-                          const ok = oi === q.answer;
-                          const bad = chosen === oi && !ok;
-                          return (
-                            <button
-                              key={oi}
-                              onClick={() => {
-                                setPicked((p) => ({ ...p, [q.id]: oi }));
-                                setRevealed((r) => ({ ...r, [q.id]: true }));
-                              }}
-                              className={`rounded-xl border px-3 py-2 text-left text-sm font-medium ${
-                                show && ok
-                                  ? 'border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200'
-                                  : bad
-                                  ? 'border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200'
-                                  : 'border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-                              }`}
-                            >
-                              <strong className="mr-1">{OPT[oi]})</strong> {opt}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      <button
-                        onClick={() => setRevealed((r) => ({ ...r, [q.id]: !r[q.id] }))}
-                        className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-blue-700 dark:text-amber-400"
-                      >
-                        {open ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                        {open ? 'ব্যাখ্যা লুকান' : 'উত্তর ও ব্যাখ্যা'}
-                      </button>
-                      {open && (
-                        <p className="mt-2 rounded-xl bg-blue-50 p-3 text-xs leading-relaxed text-blue-950 dark:bg-blue-950/30 dark:text-blue-100">
-                          {q.explanation}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </>
             )}
           </div>
         )}
 
-        {/* LAW & BP FORMS TAB */}
+        {/* LAW & BP FORMS */}
         {tab === 'law' && (
-          <div className="space-y-5">
-            {/* Tap-to-Flip Flashcard */}
-            <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 to-amber-50/50 p-5 text-center dark:border-blue-900/50 dark:from-slate-900 dark:to-blue-950/30">
-              <p className="text-xs font-bold text-blue-800 dark:text-amber-400">
-                কুইক ফ্ল্যাশকার্ড ({(cardIdx % POLICE_SECTIONS.length) + 1}/{POLICE_SECTIONS.length})
+          <div className="space-y-6">
+            {/* Calm Flashcard */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center dark:border-slate-800 dark:bg-[#11192b]">
+              <p className="text-xs font-medium text-slate-500">
+                রিভিশন কার্ড ({(cardIdx % POLICE_SECTIONS.length) + 1}/{POLICE_SECTIONS.length})
               </p>
               <button
                 onClick={() => setFlipped(!flipped)}
-                className="mx-auto mt-3 flex min-h-36 w-full max-w-lg flex-col items-center justify-center rounded-2xl border-2 border-blue-300 bg-white p-5 shadow-sm dark:border-blue-800 dark:bg-slate-900"
+                className="mx-auto mt-3 flex min-h-36 w-full max-w-lg flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-6 transition hover:border-[#0e2444] dark:border-slate-700 dark:bg-slate-900"
               >
                 {!flipped ? (
                   <>
-                    <span className="rounded bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">{flashCard.law}</span>
-                    <h3 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">{flashCard.ref}</h3>
-                    <p className="mt-1 text-[11px] text-slate-400">উত্তর দেখতে ট্যাপ করুন</p>
+                    <span className="text-xs font-semibold text-[#b47b0e] dark:text-amber-400">{flashCard.law}</span>
+                    <h3 className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white">{flashCard.ref}</h3>
+                    <p className="mt-2 text-[11px] text-slate-400">অর্থ দেখতে ট্যাপ করুন</p>
                   </>
                 ) : (
                   <>
-                    <h3 className="text-base font-bold text-blue-700 dark:text-amber-400">{flashCard.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">{flashCard.note}</p>
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">{flashCard.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{flashCard.note}</p>
                   </>
                 )}
               </button>
@@ -639,96 +664,102 @@ export default function App() {
                     setCardIdx((i) => (i - 1 + POLICE_SECTIONS.length) % POLICE_SECTIONS.length);
                     setFlipped(false);
                   }}
-                  className="rounded-xl border border-slate-300 bg-white px-4 py-1.5 text-xs font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  className="rounded-lg border border-slate-200 px-4 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-300"
                 >
-                  ← পূর্ববর্তী
+                  পূর্ববর্তী
                 </button>
                 <button
                   onClick={() => {
                     setCardIdx((i) => (i + 1) % POLICE_SECTIONS.length);
                     setFlipped(false);
                   }}
-                  className="rounded-xl bg-[#0b1f3a] px-4 py-1.5 text-xs font-bold text-amber-300"
+                  className="rounded-lg bg-[#0e2444] px-4 py-1.5 text-xs font-semibold text-white dark:bg-amber-400 dark:text-slate-950"
                 >
-                  পরবর্তী →
+                  পরবর্তী
                 </button>
               </div>
             </div>
 
-            {/* BP Forms */}
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
-              <h2 className="mb-3 text-base font-bold text-slate-900 dark:text-white">বিপি (BP) ফর্ম চিট শিট</h2>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {/* BP Forms Table */}
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#11192b]">
+              <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">বিপি (BP) ফর্ম তালিকা</h2>
+                <button onClick={() => go('draft')} className="text-xs font-semibold text-[#0e2444] hover:underline dark:text-amber-400">
+                  ড্রাফটিং নমুনা →
+                </button>
+              </div>
+              <div className="grid divide-y divide-slate-100 sm:grid-cols-2 sm:divide-x lg:grid-cols-4 dark:divide-slate-800">
                 {BP_FORMS.map((f) => (
-                  <div key={f.form} className="rounded-xl border border-amber-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900">
-                    <p className="text-[11px] font-bold text-blue-700 dark:text-amber-400">{f.form}</p>
-                    <p className="text-xs font-bold text-slate-900 dark:text-white">{f.title}</p>
-                    <p className="text-[10px] text-slate-500">{f.prb}</p>
+                  <div key={f.form} className="p-4">
+                    <p className="text-xs font-bold text-[#0e2444] dark:text-amber-400">{f.form}</p>
+                    <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-white">{f.title}</p>
+                    <p className="text-[11px] text-slate-500">{f.prb}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Searchable Sections */}
-            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  value={lawQuery}
-                  onChange={(e) => setLawQuery(e.target.value)}
-                  placeholder="ধারা বা বিষয় খুঁজুন (যেমন: ৫৪, ১৫৪, ৩০২, রিমান্ড)..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                />
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {LAW_FILTERS.map((lf) => (
-                  <button
-                    key={lf}
-                    onClick={() => setLawFilter(lf)}
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${
-                      lawFilter === lf ? 'bg-[#0b1f3a] text-amber-300 dark:bg-amber-400 dark:text-slate-950' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                    }`}
-                  >
-                    {lf}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid gap-3 md:grid-cols-2">
-              {filteredSections.map((s, idx) => (
-                <div key={idx} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                  <div className="flex justify-between text-xs font-bold">
-                    <span className="rounded bg-blue-100 px-2 py-0.5 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">{s.law}</span>
-                    <span className="rounded bg-amber-100 px-2 py-0.5 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">{s.ref}</span>
-                  </div>
-                  <h3 className="mt-2 text-sm font-bold text-slate-900 sm:text-base dark:text-white">{s.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">{s.note}</p>
+            {/* Section Search */}
+            <div className="space-y-3">
+              <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#11192b]">
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    value={lawQuery}
+                    onChange={(e) => setLawQuery(e.target.value)}
+                    placeholder="ধারা বা বিষয় খুঁজুন (যেমন: ৫৪, ১৫৪, ৩০২)..."
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm outline-none focus:border-[#0e2444] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
                 </div>
-              ))}
+                <div className="flex flex-wrap gap-1.5">
+                  {LAW_FILTERS.map((lf) => (
+                    <button
+                      key={lf}
+                      onClick={() => setLawFilter(lf)}
+                      className={`rounded-md px-2.5 py-1.5 text-xs font-semibold ${
+                        lawFilter === lf ? 'bg-[#0e2444] text-white dark:bg-amber-400 dark:text-slate-950' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                      }`}
+                    >
+                      {lf}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#11192b]">
+                {filteredSections.map((s, idx) => (
+                  <div key={idx} className="p-4">
+                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      {s.law} · <span className="text-[#b47b0e] dark:text-amber-400">{s.ref}</span>
+                    </p>
+                    <h3 className="mt-0.5 text-sm font-bold text-slate-900 sm:text-base dark:text-white">{s.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">{s.note}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
 
-        {/* DRAFTING & PDF TAB */}
+        {/* DRAFTING & PDF */}
         {tab === 'draft' && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#0b1f3a] to-blue-800 p-5 text-white shadow-md">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0e2444] p-5 text-white">
               <div>
                 <h2 className="text-lg font-bold">সুপার কমন সাজেশন PDF (A4 প্রিন্টেবল)</h2>
-                <p className="text-xs text-blue-100">২৮+ ধারা, ৮টি বিপি ফর্ম, ২৪টি MCQ উত্তর-ব্যাখ্যা ও ৬টি ড্রাফটিং এক PDF-এ।</p>
+                <p className="text-xs text-slate-300">২৮+ ধারা, ৮টি বিপি ফর্ম, ২৪টি MCQ ও ৬টি ড্রাফটিং নমুনা এক ফাইলে।</p>
               </div>
               {access.pdfUnlocked ? (
                 <button
                   onClick={() => setShowPdf(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white"
                 >
                   <Download className="h-4 w-4" /> PDF ডাউনলোড
                 </button>
               ) : (
                 <button
                   onClick={() => setCheckoutPlan(POLICE_PLANS[1])}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-950"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#c88a14] px-4 py-2.5 text-sm font-bold text-slate-950"
                 >
                   <Lock className="h-4 w-4" /> ৳৯৯ দিয়ে আনলক
                 </button>
@@ -737,17 +768,12 @@ export default function App() {
 
             <div className="grid gap-4 md:grid-cols-2">
               {DRAFTING_GUIDES.map((g) => (
-                <div key={g.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                  <span className="rounded bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
-                    {g.form}
-                  </span>
-                  <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-white">{g.title}</h3>
-                  <ul className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <div key={g.id} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#11192b]">
+                  <p className="text-[11px] font-semibold text-[#b47b0e] dark:text-amber-400">{g.form}</p>
+                  <h3 className="mt-1 text-base font-bold text-slate-900 dark:text-white">{g.title}</h3>
+                  <ul className="mt-3 space-y-1.5 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-700 sm:text-sm dark:border-slate-800 dark:text-slate-300">
                     {g.points.map((pt, i) => (
-                      <li key={i} className="flex items-start gap-2 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-amber-400" />
-                        <span>{pt}</span>
-                      </li>
+                      <li key={i}>• {pt}</li>
                     ))}
                   </ul>
                 </div>
@@ -756,13 +782,13 @@ export default function App() {
           </div>
         )}
 
-        {/* PACKS TAB */}
+        {/* PACKS */}
         {tab === 'packs' && (
           <div className="space-y-6">
-            <div className="text-center">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">পুলিশ পদোন্নতি সাবস্ক্রিপশন</h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                সহজ Send Money পেমেন্ট — bKash, Nagad, Rocket ও Upay
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">সাবস্ক্রিপশন প্যাক</h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                bKash, Nagad, Rocket ও Upay Send Money দিয়ে সহজ পেমেন্ট
               </p>
             </div>
 
@@ -773,23 +799,17 @@ export default function App() {
                 return (
                   <div
                     key={plan.id}
-                    className={`flex flex-col justify-between rounded-2xl border-2 p-6 shadow-sm ${
-                      isPdf
-                        ? 'border-amber-400 bg-gradient-to-b from-amber-50/80 to-white dark:from-amber-950/25 dark:to-slate-900'
-                        : 'border-blue-500 bg-gradient-to-b from-blue-50/80 to-white dark:from-blue-950/25 dark:to-slate-900'
-                    }`}
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#11192b]"
                   >
                     <div>
-                      <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${isPdf ? 'bg-amber-400 text-slate-950' : 'bg-blue-700 text-white'}`}>
-                        <Sparkles className="h-3 w-3" /> {plan.badge}
-                      </span>
-                      <h3 className="mt-3 text-xl font-bold text-slate-900 dark:text-white">{plan.name}</h3>
-                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{plan.desc}</p>
+                      <p className="text-[11px] font-semibold text-[#b47b0e] dark:text-amber-400">{plan.badge}</p>
+                      <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">{plan.name}</h3>
+                      <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{plan.desc}</p>
                       <p className="mt-4 font-mono text-3xl font-bold text-slate-900 dark:text-white">৳{plan.price}</p>
-                      <ul className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                      <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700 dark:border-slate-800 dark:text-slate-300">
                         {plan.features.map((f, i) => (
                           <li key={i} className="flex items-start gap-2">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                             <span>{f}</span>
                           </li>
                         ))}
@@ -797,91 +817,65 @@ export default function App() {
                     </div>
                     <button
                       onClick={() => (unlocked ? setShowPdf(true) : setCheckoutPlan(plan))}
-                      className={`mt-6 w-full rounded-xl py-3 text-sm font-bold text-white shadow-md ${
-                        unlocked ? 'bg-emerald-600' : isPdf ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950' : 'bg-blue-700'
+                      className={`mt-6 w-full rounded-lg py-2.5 text-sm font-bold transition ${
+                        unlocked
+                          ? 'bg-emerald-600 text-white'
+                          : isPdf
+                          ? 'bg-[#c88a14] text-slate-950 hover:bg-[#d8981c]'
+                          : 'bg-[#0e2444] text-white hover:brightness-110'
                       }`}
                     >
-                      {unlocked ? 'সাজেশন PDF ডাউনলোড করুন' : `৳${plan.price} Send Money দিয়ে আনলক করুন`}
+                      {unlocked ? 'সাজেশন PDF ডাউনলোড করুন' : `৳${plan.price} Send Money`}
                     </button>
                   </div>
                 );
               })}
             </div>
 
-            {/* Official MFS Strip */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {MFS_PROVIDERS.map((m) => (
-                <div key={m.id} className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-                  <div className="flex h-10 w-full items-center justify-center rounded-lg bg-white px-2 py-1 ring-1 ring-slate-100">
-                    <MfsLogo id={m.id} className="max-h-7 w-full" />
+                <div key={m.id} className="flex flex-col items-center rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#11192b]">
+                  <div className="flex h-9 w-full items-center justify-center rounded bg-white px-2 py-1 ring-1 ring-slate-100">
+                    <MfsLogo id={m.id} className="max-h-6 w-full" />
                   </div>
                   <p className="mt-2 font-mono text-xs font-bold text-slate-900 dark:text-white">{m.number}</p>
-                  <p className={`text-[10px] font-bold ${m.accentText}`}>Send Money</p>
+                  <p className="text-[10px] text-slate-500">Send Money</p>
                 </div>
               ))}
-            </div>
-
-            {/* Contact Support */}
-            <div className="flex flex-wrap items-center justify-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900">
-              <a href="tel:+8801743507177" className="inline-flex items-center gap-2 font-bold text-slate-800 hover:text-blue-600 dark:text-slate-200">
-                <Phone className="h-4 w-4 text-blue-600" /> <span className="font-mono">01743-507177</span>
-              </a>
-              <a href="mailto:support@liveprep-bd.com" className="inline-flex items-center gap-2 font-bold text-slate-800 hover:text-blue-600 dark:text-slate-200">
-                <Mail className="h-4 w-4 text-amber-500" /> support@liveprep-bd.com
-              </a>
             </div>
           </div>
         )}
       </main>
 
-      {/* Modern Clean Footer */}
-      <footer className="no-print mt-10 border-t border-slate-200/80 bg-white pt-10 pb-24 md:pb-8 dark:border-slate-800 dark:bg-[#070d1b]">
+      {/* Quiet Editorial Footer */}
+      <footer className="no-print mt-10 border-t border-slate-200 bg-white pt-10 pb-24 md:pb-8 dark:border-slate-800 dark:bg-[#0e1628]">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <button onClick={() => go('home')} className="flex items-center gap-2.5 text-left">
-                <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-9 w-9 rounded-xl shadow-md ring-1 ring-amber-400/30" />
+              <div className="flex items-center gap-2.5">
+                <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-8 w-8 rounded-lg ring-1 ring-slate-200 dark:ring-slate-700" />
                 <div>
-                  <p className="text-base font-bold text-slate-900 dark:text-white">
-                    পুলিশ প্রস্তুতি <span className="text-amber-500">প্রো</span>
-                  </p>
-                  <p className="text-[10px] font-semibold text-slate-500">নিয়োগ ও পদোন্নতি হাব</p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">পুলিশ প্রস্তুতি প্রো</p>
+                  <p className="text-[11px] text-slate-500">নিয়োগ ও পদোন্নতি সহায়ক</p>
                 </div>
-              </button>
-              <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                বাংলাদেশ পুলিশ নিয়োগ ও বিভাগীয় পদোন্নতি পরীক্ষার জন্য আধুনিক, পরিচ্ছন্ন ও অফলাইন-সমর্থিত প্রস্তুতি প্ল্যাটফর্ম।
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {['bkash', 'nagad', 'rocket', 'upay'].map((m) => (
-                  <button
-                    key={m}
-                    onClick={() => go('packs')}
-                    className="flex h-7 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white px-1 py-0.5 shadow-xs hover:border-blue-400"
-                    title={`${m.toUpperCase()} Send Money`}
-                  >
-                    <MfsLogo id={m} className="max-h-4 w-full" />
-                  </button>
-                ))}
               </div>
+              <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                বাংলাদেশের পুলিশ নিয়োগ ও বিভাগীয় পদোন্নতি পরীক্ষার্থীদের জন্য পরিচ্ছন্ন ও অফলাইন-সমর্থিত প্রস্তুতি মাধ্যম।
+              </p>
             </div>
 
             <div>
-              <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">প্রস্তুতি বিভাগ</h4>
-              <ul className="space-y-2 text-xs sm:text-sm">
+              <h4 className="mb-3 text-xs font-bold text-slate-900 dark:text-white">সূচি</h4>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                 {[
-                  { label: 'নিয়োগ প্রস্তুতি ও যোগ্যতা', id: 'recruit' },
+                  { label: 'নিয়োগ ও যোগ্যতা যাচাই', id: 'recruit' },
                   { label: 'পদোন্নতি MCQ পরীক্ষা', id: 'exam' },
-                  { label: 'PRB, CrPC ও বিপি ফর্ম', id: 'law' },
+                  { label: 'আইন ও বিপি ফর্ম', id: 'law' },
                   { label: 'ড্রাফটিং ও সাজেশন PDF', id: 'draft' },
-                  { label: 'সাবস্ক্রিপশন প্যাক', id: 'packs' },
                 ].map((l) => (
                   <li key={l.id}>
-                    <button
-                      onClick={() => go(l.id)}
-                      className="group flex items-center gap-1 text-slate-600 transition hover:translate-x-1 hover:text-blue-700 dark:text-slate-400 dark:hover:text-amber-400"
-                    >
-                      <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-blue-700 dark:group-hover:text-amber-400" />
-                      <span>{l.label}</span>
+                    <button onClick={() => go(l.id)} className="inline-flex items-center gap-1 hover:text-[#0e2444] dark:hover:text-amber-400">
+                      <ChevronRight className="h-3 w-3" /> {l.label}
                     </button>
                   </li>
                 ))}
@@ -889,47 +883,39 @@ export default function App() {
             </div>
 
             <div>
-              <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">সহায়তা ও যোগাযোগ</h4>
-              <div className="space-y-2 text-xs">
-                <a
-                  href="tel:+8801743507177"
-                  className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 transition hover:border-blue-400 dark:border-slate-800 dark:bg-slate-900"
-                >
-                  <Phone className="h-4 w-4 text-blue-600" />
-                  <span className="font-mono font-bold text-slate-900 dark:text-white">01743-507177</span>
+              <h4 className="mb-3 text-xs font-bold text-slate-900 dark:text-white">যোগাযোগ</h4>
+              <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <a href="tel:+8801743507177" className="flex items-center gap-2 hover:text-[#0e2444] dark:hover:text-amber-400">
+                  <Phone className="h-3.5 w-3.5" /> <span className="font-mono">01743-507177</span>
                 </a>
-                <a
-                  href="mailto:support@liveprep-bd.com"
-                  className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 transition hover:border-amber-400 dark:border-slate-800 dark:bg-slate-900"
-                >
-                  <Mail className="h-4 w-4 text-amber-500" />
-                  <span className="truncate font-bold text-slate-900 dark:text-white">support@liveprep-bd.com</span>
+                <a href="mailto:support@liveprep-bd.com" className="flex items-center gap-2 hover:text-[#0e2444] dark:hover:text-amber-400">
+                  <Mail className="h-3.5 w-3.5" /> support@liveprep-bd.com
                 </a>
               </div>
             </div>
 
             <div>
-              <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">গুরুত্বপূর্ণ তথ্য</h4>
-              <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-                এটি একটি স্বাধীন শিক্ষামূলক অ্যাপ। বাংলাদেশ পুলিশ বা কোনো সরকারি দপ্তরের সাথে সরাসরি সংশ্লিষ্ট নয়। চূড়ান্ত তথ্যের জন্য PHQ/BPSC বিজ্ঞপ্তি অনুসরণ করুন।
+              <h4 className="mb-3 text-xs font-bold text-slate-900 dark:text-white">তথ্য</h4>
+              <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                এটি একটি স্বাধীন শিক্ষামূলক অ্যাপ; বাংলাদেশ পুলিশ বা কোনো সরকারি দপ্তরের সাথে সংশ্লিষ্ট নয়। সর্বশেষ তথ্যের জন্য PHQ/BPSC বিজ্ঞপ্তি অনুসরণ করুন।
               </p>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs text-slate-500 sm:flex-row dark:border-slate-800 dark:text-slate-400">
-            <p>© ২০২৬ পুলিশ প্রস্তুতি প্রো — সর্বস্বত্ব সংরক্ষিত।</p>
+          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-4 text-[11px] text-slate-500 sm:flex-row dark:border-slate-800 dark:text-slate-400">
+            <p>© ২০২৬ পুলিশ প্রস্তুতি প্রো</p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white"
             >
-              <ArrowUp className="h-3.5 w-3.5" /> উপরে যান
+              <ArrowUp className="h-3 w-3" /> উপরে যান
             </button>
           </div>
         </div>
       </footer>
 
-      {/* Native-Style Mobile Bottom Navigation */}
-      <nav className="no-print pb-safe fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-[#0b1325]/95">
+      {/* Mobile Bottom Nav */}
+      <nav className="no-print pb-safe fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200 bg-white md:hidden dark:border-slate-800 dark:bg-[#0e1628]">
         <div className="grid grid-cols-5">
           {NAV.map((n) => {
             const Icon = n.icon;
@@ -938,11 +924,12 @@ export default function App() {
               <button
                 key={n.id}
                 onClick={() => go(n.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-bold transition ${
-                  active ? 'text-[#0b1f3a] dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'
+                className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold transition ${
+                  active ? 'text-[#0e2444] dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                <Icon className={`h-5 w-5 ${active ? 'scale-110' : ''}`} />
+                {active && <span className="absolute top-0 right-4 left-4 h-0.5 bg-[#0e2444] dark:bg-amber-400" />}
+                <Icon className="h-4.5 w-4.5" />
                 <span>{n.label}</span>
               </button>
             );
@@ -950,7 +937,6 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Modals */}
       <CheckoutModal plan={checkoutPlan} onClose={() => setCheckoutPlan(null)} onUnlocked={handleUnlocked} />
       {showPdf && <SuggestionPdfModal onClose={() => setShowPdf(false)} />}
     </div>
