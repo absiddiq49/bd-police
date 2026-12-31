@@ -24,6 +24,8 @@ import {
   Sparkles,
   Bookmark,
   UserPlus,
+  ArrowUp,
+  ChevronRight,
 } from 'lucide-react';
 import {
   POLICE_PLANS,
@@ -220,31 +222,31 @@ export default function App() {
     <div className="flex min-h-screen flex-col overflow-x-hidden pb-20 md:pb-8">
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
 
-      {/* Top App Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-[#0b1325]/95">
-        <div className="mx-auto flex h-15 max-w-6xl items-center justify-between px-4">
-          <button onClick={() => go('home')} className="flex items-center gap-2.5 text-left">
-            <img src={`${import.meta.env.BASE_URL}favicon.svg?v=3`} alt="Logo" className="h-9 w-9 rounded-xl shadow-sm" />
+      {/* Modern Clean Header */}
+      <header className="no-print sticky top-0 z-30 border-b border-slate-200/70 bg-white/90 shadow-xs backdrop-blur-lg dark:border-slate-800/80 dark:bg-[#091224]/90">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+          <button onClick={() => go('home')} className="flex items-center gap-2.5 text-left focus:outline-none">
+            <img src={`${import.meta.env.BASE_URL}favicon.svg?v=3`} alt="Logo" className="h-10 w-10 rounded-xl shadow-sm" />
             <div>
-              <h1 className="text-base font-bold leading-none text-slate-900 dark:text-white">
+              <h1 className="text-base font-bold leading-none text-slate-900 sm:text-lg dark:text-white">
                 পুলিশ প্রস্তুতি <span className="text-amber-500">প্রো</span>
               </h1>
-              <p className="mt-0.5 flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                <WifiOff className="h-2.5 w-2.5" /> অফলাইন সমর্থিত
+              <p className="mt-1 flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <WifiOff className="h-2.5 w-2.5" /> নিয়োগ · পদোন্নতি · অফলাইন
               </p>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/80 p-1 md:flex dark:border-slate-700/80 dark:bg-slate-800/80">
             {NAV.map((n) => (
               <button
                 key={n.id}
                 onClick={() => go(n.id)}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-bold transition ${
+                className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
                   tab === n.id
                     ? 'bg-[#0b1f3a] text-amber-300 shadow-sm dark:bg-amber-400 dark:text-slate-950'
-                    : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                    : 'text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
                 }`}
               >
                 {n.label}
@@ -254,7 +256,7 @@ export default function App() {
 
           <button
             onClick={() => setDark(!dark)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition hover:border-amber-400 hover:text-amber-500 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300"
             aria-label="থিম পরিবর্তন"
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -831,6 +833,100 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {/* Modern Clean Footer */}
+      <footer className="no-print mt-10 border-t border-slate-200/80 bg-white pt-10 pb-24 md:pb-8 dark:border-slate-800 dark:bg-[#070d1b]">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <button onClick={() => go('home')} className="flex items-center gap-2.5 text-left">
+                <img src={`${import.meta.env.BASE_URL}favicon.svg?v=3`} alt="Logo" className="h-9 w-9 rounded-xl shadow-sm" />
+                <div>
+                  <p className="text-base font-bold text-slate-900 dark:text-white">
+                    পুলিশ প্রস্তুতি <span className="text-amber-500">প্রো</span>
+                  </p>
+                  <p className="text-[10px] font-semibold text-slate-500">নিয়োগ ও পদোন্নতি হাব</p>
+                </div>
+              </button>
+              <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                বাংলাদেশ পুলিশ নিয়োগ ও বিভাগীয় পদোন্নতি পরীক্ষার জন্য আধুনিক, পরিচ্ছন্ন ও অফলাইন-সমর্থিত প্রস্তুতি প্ল্যাটফর্ম।
+              </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {['bkash', 'nagad', 'rocket', 'upay'].map((m) => (
+                  <button
+                    key={m}
+                    onClick={() => go('packs')}
+                    className="flex h-7 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white px-1 py-0.5 shadow-xs hover:border-blue-400"
+                    title={`${m.toUpperCase()} Send Money`}
+                  >
+                    <MfsLogo id={m} className="max-h-4 w-full" />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">প্রস্তুতি বিভাগ</h4>
+              <ul className="space-y-2 text-xs sm:text-sm">
+                {[
+                  { label: 'নিয়োগ প্রস্তুতি ও যোগ্যতা', id: 'recruit' },
+                  { label: 'পদোন্নতি MCQ পরীক্ষা', id: 'exam' },
+                  { label: 'PRB, CrPC ও বিপি ফর্ম', id: 'law' },
+                  { label: 'ড্রাফটিং ও সাজেশন PDF', id: 'draft' },
+                  { label: 'সাবস্ক্রিপশন প্যাক', id: 'packs' },
+                ].map((l) => (
+                  <li key={l.id}>
+                    <button
+                      onClick={() => go(l.id)}
+                      className="group flex items-center gap-1 text-slate-600 transition hover:translate-x-1 hover:text-blue-700 dark:text-slate-400 dark:hover:text-amber-400"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-blue-700 dark:group-hover:text-amber-400" />
+                      <span>{l.label}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">সহায়তা ও যোগাযোগ</h4>
+              <div className="space-y-2 text-xs">
+                <a
+                  href="tel:+8801743507177"
+                  className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 transition hover:border-blue-400 dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <Phone className="h-4 w-4 text-blue-600" />
+                  <span className="font-mono font-bold text-slate-900 dark:text-white">01743-507177</span>
+                </a>
+                <a
+                  href="mailto:support@liveprep-bd.com"
+                  className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 transition hover:border-amber-400 dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <Mail className="h-4 w-4 text-amber-500" />
+                  <span className="truncate font-bold text-slate-900 dark:text-white">support@liveprep-bd.com</span>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">গুরুত্বপূর্ণ তথ্য</h4>
+              <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+                এটি একটি স্বাধীন শিক্ষামূলক অ্যাপ। বাংলাদেশ পুলিশ বা কোনো সরকারি দপ্তরের সাথে সরাসরি সংশ্লিষ্ট নয়। চূড়ান্ত তথ্যের জন্য PHQ/BPSC বিজ্ঞপ্তি অনুসরণ করুন।
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs text-slate-500 sm:flex-row dark:border-slate-800 dark:text-slate-400">
+            <p>© ২০২৬ পুলিশ প্রস্তুতি প্রো — সর্বস্বত্ব সংরক্ষিত।</p>
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            >
+              <ArrowUp className="h-3.5 w-3.5" /> উপরে যান
+            </button>
+          </div>
+        </div>
+      </footer>
 
       {/* Native-Style Mobile Bottom Navigation */}
       <nav className="no-print pb-safe fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-[#0b1325]/95">
