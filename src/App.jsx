@@ -39,6 +39,7 @@ import SplashScreen from './components/SplashScreen';
 import CheckoutModal from './components/CheckoutModal';
 import SuggestionPdfModal from './components/SuggestionPdfModal';
 import RecruitmentTab from './components/RecruitmentTab';
+import SearchDrawer from './components/SearchDrawer';
 import MfsLogo from './components/MfsLogo';
 
 const NAV = [
@@ -97,6 +98,8 @@ export default function App() {
 
   const [checkoutPlan, setCheckoutPlan] = useState(null);
   const [showPdf, setShowPdf] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [onlySaved, setOnlySaved] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
 
   useEffect(() => {
@@ -160,11 +163,12 @@ export default function App() {
 
   const filteredMcqs = useMemo(() => {
     return POLICE_MCQS.filter((q) => {
+      if (onlySaved && !bookmarks.includes(q.id)) return false;
       if (yearFilter !== 'সব' && q.year !== yearFilter) return false;
       if (rankFilter !== 'সব' && q.rank !== rankFilter) return false;
       return true;
     });
-  }, [yearFilter, rankFilter]);
+  }, [yearFilter, rankFilter, onlySaved, bookmarks]);
 
   const startExam = () => {
     if (access.remainingExams <= 0) {
@@ -277,7 +281,16 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              aria-label="অনুসন্ধান"
+              title="ধারা, বিপি ফর্ম বা MCQ খুঁজুন"
+            >
+              <Search className="h-4 w-4" />
+            </button>
             {installPrompt && (
               <button
                 onClick={handleInstall}
@@ -341,10 +354,17 @@ export default function App() {
                     <p className="font-mono text-lg font-bold text-emerald-700 sm:text-xl dark:text-emerald-400">{progressPct}%</p>
                     <p className="text-slate-500 dark:text-slate-400">চেকলিস্ট সম্পন্ন</p>
                   </div>
-                  <div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOnlySaved(true);
+                      go('exam');
+                    }}
+                    className="text-left focus:outline-none"
+                  >
                     <p className="font-mono text-lg font-bold text-[#b47b0e] sm:text-xl dark:text-amber-400">{bookmarks.length}</p>
-                    <p className="text-slate-500 dark:text-slate-400">সংরক্ষিত প্রশ্ন</p>
-                  </div>
+                    <p className="text-slate-500 underline-offset-2 hover:underline dark:text-slate-400">সংরক্ষিত প্রশ্ন</p>
+                  </button>
                 </div>
               </div>
 
@@ -561,6 +581,18 @@ export default function App() {
                       <input type="checkbox" checked={negEnabled} onChange={(e) => setNegEnabled(e.target.checked)} className="rounded" />
                       নেগেটিভ মার্কিং (-০.২৫)
                     </label>
+                    <button
+                      type="button"
+                      onClick={() => setOnlySaved((v) => !v)}
+                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                        onlySaved
+                          ? 'bg-[#c88a14] text-slate-950'
+                          : 'border border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                      }`}
+                    >
+                      <Bookmark className={`h-3 w-3 ${onlySaved ? 'fill-current' : ''}`} />
+                      শুধু সংরক্ষিত ({bookmarks.length})
+                    </button>
                   </div>
 
                   <div className="flex flex-wrap gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-800">
@@ -973,6 +1005,7 @@ export default function App() {
       </nav>
 
       <CheckoutModal plan={checkoutPlan} onClose={() => setCheckoutPlan(null)} onUnlocked={handleUnlocked} />
+      <SearchDrawer open={searchOpen} onClose={() => setSearchOpen(false)} onJump={go} />
       {showPdf && <SuggestionPdfModal onClose={() => setShowPdf(false)} />}
     </div>
   );
