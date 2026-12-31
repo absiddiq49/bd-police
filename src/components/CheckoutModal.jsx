@@ -20,9 +20,26 @@ export default function CheckoutModal({ plan, onClose, onUnlocked }) {
 
   const copyNum = async () => {
     try {
-      await navigator.clipboard.writeText(active.rawNumber);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(active.rawNumber);
+      } else {
+        throw new Error('fallback');
+      }
     } catch {
-      // ignore
+      const ta = document.createElement('textarea');
+      ta.value = active.rawNumber;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch {
+        // ignore
+      }
+      document.body.removeChild(ta);
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
@@ -66,10 +83,11 @@ export default function CheckoutModal({ plan, onClose, onUnlocked }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
       <div
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-2xl dark:border-slate-700 dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
+        style={{ WebkitOverflowScrolling: 'touch' }}
       >
         <div className="flex items-start justify-between gap-2 border-b border-slate-100 px-5 py-4 dark:border-slate-800">
           <div>

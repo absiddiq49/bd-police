@@ -236,7 +236,7 @@ export default function App() {
   const progressPct = Math.round((checked.length / POLICE_CHECKLIST.length) * 100);
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden">
+    <div className="min-h-dvh-safe flex flex-col overflow-x-hidden">
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
 
       {/* Calm Editorial Top Bar */}
@@ -948,17 +948,18 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile Bottom Nav */}
-      <nav className="no-print pb-safe fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200 bg-white md:hidden dark:border-slate-800 dark:bg-[#0e1628]">
+      {/* Mobile Bottom Nav (iOS Safe-Area Ready) */}
+      <nav className="no-print pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-slate-200 bg-white/98 backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-[#0e1628]/98">
         <div className="grid grid-cols-5">
           {NAV.map((n) => {
             const Icon = n.icon;
             const active = tab === n.id;
             return (
               <button
+                type="button"
                 key={n.id}
                 onClick={() => go(n.id)}
-                className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold transition ${
+                className={`relative flex min-h-13 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold transition active:scale-95 ${
                   active ? 'text-[#0e2444] dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >

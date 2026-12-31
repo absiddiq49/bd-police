@@ -1,5 +1,5 @@
-const CACHE_NAME = 'bd-police-prep-v5';
-const CORE_ASSETS = ['./', './index.html', './favicon.png?v=5', './logo-192.png?v=5', './logo-512.png?v=5', './manifest.webmanifest'];
+const CACHE_NAME = 'bd-police-prep-v6';
+const CORE_ASSETS = ['./', './index.html', './favicon-32.png?v=5', './favicon.png?v=5', './logo-192.png?v=5', './logo-512.png?v=5', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

@@ -19,6 +19,38 @@
   body {
     max-width: 100%;
     overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari auto-zoom on inputs & fix native date input overflow */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+      max-width: 100%;
+      min-width: 0;
+    }
+  }
+
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 44px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  select {
+    min-height: 44px;
   }
 
   body {
@@ -102,7 +134,12 @@
 }
 
 .pb-safe {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}
+
+.min-h-dvh-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 @media print {
