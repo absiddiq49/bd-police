@@ -40,6 +40,7 @@ import CheckoutModal from './components/CheckoutModal';
 import SuggestionPdfModal from './components/SuggestionPdfModal';
 import RecruitmentTab from './components/RecruitmentTab';
 import SearchDrawer from './components/SearchDrawer';
+import InstallModal from './components/InstallModal';
 import MfsLogo from './components/MfsLogo';
 
 const NAV = [
@@ -99,6 +100,7 @@ export default function App() {
   const [checkoutPlan, setCheckoutPlan] = useState(null);
   const [showPdf, setShowPdf] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [installOpen, setInstallOpen] = useState(false);
   const [onlySaved, setOnlySaved] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
 
@@ -288,14 +290,16 @@ export default function App() {
             >
               <Search className="h-4 w-4" />
             </button>
-            {installPrompt && (
-              <button
-                onClick={handleInstall}
-                className="hidden items-center gap-1.5 rounded-lg bg-[#0e2444] px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110 sm:inline-flex dark:bg-amber-400 dark:text-slate-950"
-              >
-                <Download className="h-3.5 w-3.5" /> ইনস্টল করুন
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setInstallOpen(true)}
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-[#0e2444] px-2.5 text-xs font-semibold text-white transition hover:bg-[#16345f] sm:px-3 dark:bg-amber-400 dark:text-slate-950"
+              aria-label="অ্যাপ ডাউনলোড"
+              title="অ্যাপ / APK ডাউনলোড"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">অ্যাপ / APK</span>
+            </button>
             <button
               onClick={() => setDark(!dark)}
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -335,10 +339,10 @@ export default function App() {
                     <Play className="h-4 w-4" /> পদোন্নতি পরীক্ষা শুরু
                   </button>
                   <button
-                    onClick={() => go('recruit')}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-300 hover:bg-slate-100 sm:w-auto dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800"
+                    onClick={() => setInstallOpen(true)}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-sm font-semibold text-[#0e2444] transition hover:bg-blue-100/80 sm:w-auto dark:border-blue-900/60 dark:bg-blue-950/30 dark:text-amber-300"
                   >
-                    যোগ্যতা যাচাই করুন <ArrowUpRight className="h-4 w-4" />
+                    <Download className="h-4 w-4" /> অ্যাপ / APK
                   </button>
                 </div>
 
@@ -1019,6 +1023,7 @@ export default function App() {
 
       <CheckoutModal plan={checkoutPlan} onClose={() => setCheckoutPlan(null)} onUnlocked={handleUnlocked} />
       <SearchDrawer open={searchOpen} onClose={() => setSearchOpen(false)} onJump={go} />
+      <InstallModal open={installOpen} onClose={() => setInstallOpen(false)} installPrompt={installPrompt} onInstall={handleInstall} />
       {showPdf && <SuggestionPdfModal onClose={() => setShowPdf(false)} />}
     </div>
   );
