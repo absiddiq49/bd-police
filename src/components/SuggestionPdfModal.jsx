@@ -25,7 +25,7 @@ export default function SuggestionPdfModal({ onClose }) {
         <article className="pdf-sheet space-y-6 rounded-2xl border border-slate-300 bg-white p-6 text-slate-900 shadow-sm sm:p-8">
           <header className="border-b-2 border-[#0b1f3a] pb-4 text-center">
             <h1 className="text-2xl font-bold text-[#0b1f3a]">
-              পুলিশ পদোন্নতি গাইড — সুপার কমন সাজেশন PDF
+              পুলিশ প্রস্তুতি প্রো — সুপার কমন সাজেশন PDF
             </h1>
             <p className="mt-1 text-xs text-slate-600">
               Constable → ASI · ASI → SI · SI → Inspector | PRB ১৯৪৩, CrPC ১৮৯৮, Penal Code ১৮৬০ ও ২০১৯–২০২৫ প্যাটার্ন

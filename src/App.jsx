@@ -23,6 +23,7 @@ import {
   WifiOff,
   Sparkles,
   Bookmark,
+  UserPlus,
 } from 'lucide-react';
 import {
   POLICE_PLANS,
@@ -37,13 +38,14 @@ import {
 import SplashScreen from './components/SplashScreen';
 import CheckoutModal from './components/CheckoutModal';
 import SuggestionPdfModal from './components/SuggestionPdfModal';
+import RecruitmentTab from './components/RecruitmentTab';
 import MfsLogo from './components/MfsLogo';
 
 const NAV = [
   { id: 'home', label: 'হোম', icon: Home },
-  { id: 'exam', label: 'পরীক্ষা', icon: BookOpen },
-  { id: 'law', label: 'আইন', icon: Scale },
-  { id: 'draft', label: 'ড্রাফটিং', icon: FileText },
+  { id: 'recruit', label: 'নিয়োগ', icon: UserPlus },
+  { id: 'exam', label: 'পদোন্নতি', icon: BookOpen },
+  { id: 'law', label: 'আইন ও ফর্ম', icon: Scale },
   { id: 'packs', label: 'প্যাক', icon: CreditCard },
 ];
 
@@ -225,7 +227,7 @@ export default function App() {
             <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="Logo" className="h-9 w-9 rounded-xl shadow-sm" />
             <div>
               <h1 className="text-base font-bold leading-none text-slate-900 dark:text-white">
-                পুলিশ <span className="text-amber-500">পদোন্নতি গাইড</span>
+                পুলিশ প্রস্তুতি <span className="text-amber-500">প্রো</span>
               </h1>
               <p className="mt-0.5 flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
                 <WifiOff className="h-2.5 w-2.5" /> অফলাইন সমর্থিত
@@ -275,23 +277,29 @@ export default function App() {
                 </span>
               </div>
               <h2 className="mt-4 text-2xl font-bold leading-snug sm:text-3xl">
-                ডিউটির ফাঁকেই প্রস্তুত হন <span className="text-amber-300">পরবর্তী পদবির</span> জন্য
+                পুলিশ <span className="text-amber-300">নিয়োগ ও পদোন্নতির</span> সম্পূর্ণ প্রস্তুতি এক অ্যাপে
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-blue-100">
-                কনস্টেবল → এএসআই, এএসআই → এসআই ও এসআই → ইন্সপেক্টর পরীক্ষার জন্য PRB ১৯৪৩, CrPC ১৮৯৮, পেনাল কোড, সাক্ষ্য আইন, বিপি ফর্ম ও ড্রাফটিং এক অ্যাপে।
+                TRC কনস্টেবল, ক্যাডেট SI, সার্জেন্ট ও ASP নিয়োগ যোগ্যতা/মডেল টেস্ট এবং কনস্টেবল → এএসআই → এসআই → ইন্সপেক্টর বিভাগীয় পরীক্ষার PRB, CrPC, পেনাল কোড, বিপি ফর্ম ও ড্রাফটিং।
               </p>
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
                 <button
-                  onClick={startExam}
+                  onClick={() => go('recruit')}
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-md hover:brightness-110"
                 >
-                  <Play className="h-4 w-4" /> টাইমড MCQ পরীক্ষা দিন
+                  <UserPlus className="h-4 w-4" /> নিয়োগ প্রস্তুতি ও যোগ্যতা
                 </button>
                 <button
-                  onClick={() => go('law')}
+                  onClick={startExam}
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
                 >
-                  <Scale className="h-4 w-4" /> ধারা ও বিপি ফর্ম খুঁজুন
+                  <Play className="h-4 w-4" /> পদোন্নতি MCQ পরীক্ষা দিন
+                </button>
+                <button
+                  onClick={() => go('draft')}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
+                >
+                  <FileText className="h-4 w-4" /> ড্রাফটিং ও PDF
                 </button>
               </div>
             </section>
@@ -365,6 +373,9 @@ export default function App() {
             </p>
           </>
         )}
+
+        {/* RECRUITMENT TAB */}
+        {tab === 'recruit' && <RecruitmentTab />}
 
         {/* EXAM TAB */}
         {tab === 'exam' && (

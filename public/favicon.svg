@@ -1,23 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="pgBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#071529"/>
-      <stop offset="60%" stop-color="#0f2952"/>
+    <linearGradient id="ppBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061224"/>
+      <stop offset="55%" stop-color="#0b254a"/>
       <stop offset="100%" stop-color="#1d4ed8"/>
     </linearGradient>
-    <linearGradient id="pgGold" x1="28" y1="18" x2="100" y2="110" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="50%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#d97706"/>
+    <linearGradient id="ppGold" x1="20" y1="14" x2="108" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="48%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
     </linearGradient>
   </defs>
-  <rect width="128" height="128" rx="28" fill="url(#pgBg)"/>
-  <!-- Outer Shield -->
-  <path d="M64 16L102 31V63C102 86.5 85.8 103.8 64 112C42.2 103.8 26 86.5 26 63V31L64 16Z" fill="url(#pgGold)"/>
-  <!-- Inner Navy Shield -->
-  <path d="M64 23L95 35.5V62.5C95 81.8 81.6 96.5 64 103.8C46.4 96.5 33 81.8 33 62.5V35.5L64 23Z" fill="#0b1f3a"/>
-  <!-- Star + Book Check Emblem -->
-  <polygon points="64,34 68.2,45.5 80.5,45.8 70.7,53.2 74.2,64.8 64,58 53.8,64.8 57.3,53.2 47.5,45.8 59.8,45.5" fill="url(#pgGold)"/>
-  <!-- Verified Check Bar -->
-  <path d="M51 77L60 86L79 67" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rounded App Icon Base -->
+  <rect width="128" height="128" rx="28" fill="url(#ppBg)"/>
+  <!-- Subtle outer laurel / halo ring -->
+  <circle cx="64" cy="64" r="50" stroke="url(#ppGold)" stroke-width="2" stroke-dasharray="6 4" opacity="0.5"/>
+  <!-- Outer Police-inspired Shield -->
+  <path d="M64 15L101 29V61C101 84.5 85.4 102.4 64 111.5C42.6 102.4 27 84.5 27 61V29L64 15Z" fill="url(#ppGold)"/>
+  <!-- Inner Deep Navy Shield -->
+  <path d="M64 21.5L94.5 33.2V60.5C94.5 80.2 81.2 95.3 64 103.2C46.8 95.3 33.5 80.2 33.5 60.5V33.2L64 21.5Z" fill="#081a33"/>
+  <!-- Top 5-point Merit Star -->
+  <polygon points="64,30 67.3,39.2 77,39.5 69.3,45.4 72.1,54.8 64,49.4 55.9,54.8 58.7,45.4 51,39.5 60.7,39.2" fill="url(#ppGold)"/>
+  <!-- Open Academic Book (Exam Prep Symbol) -->
+  <path d="M44 63C51 60.5 58 61.5 64 65C70 61.5 77 60.5 84 63V80.5C77 78 70 79 64 82.5C58 79 51 78 44 80.5V63Z" fill="#f8fafc"/>
+  <path d="M64 65V82.5" stroke="#0b254a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Green Verified Check Badge at bottom of shield -->
+  <circle cx="64" cy="91" r="10.5" fill="#10b981" stroke="#081a33" stroke-width="2.5"/>
+  <path d="M59.5 91.2L62.6 94.3L68.8 87.8" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

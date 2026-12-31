@@ -24,14 +24,14 @@ export default function SplashScreen({ onFinish }) {
     >
       <img
         src={`${import.meta.env.BASE_URL}favicon.svg`}
-        alt="পুলিশ পদোন্নতি গাইড"
-        className="splash-shield h-24 w-24 drop-shadow-[0_14px_30px_rgba(245,158,11,0.35)] sm:h-28 sm:w-28"
+        alt="পুলিশ প্রস্তুতি প্রো"
+        className="splash-shield h-26 w-26 drop-shadow-[0_14px_30px_rgba(245,158,11,0.38)] sm:h-30 sm:w-30"
       />
       <h1 className="mt-5 text-2xl font-bold text-white sm:text-3xl">
-        পুলিশ <span className="text-amber-400">পদোন্নতি গাইড</span>
+        পুলিশ প্রস্তুতি <span className="text-amber-400">প্রো</span>
       </h1>
       <p className="mt-1 text-xs font-medium text-blue-100 sm:text-sm">
-        PRB · CrPC · পেনাল কোড · অফলাইন প্রস্তুতি
+        নিয়োগ · পদোন্নতি · আইন · ড্রাফটিং — এক প্ল্যাটফর্মে
       </p>
       <div className="mt-6 h-1.5 w-44 overflow-hidden rounded-full bg-white/15">
         <div className="splash-bar h-full rounded-full bg-gradient-to-r from-amber-300 via-amber-500 to-emerald-400" />
