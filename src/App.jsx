@@ -243,39 +243,36 @@ export default function App() {
     <div className="min-h-dvh-safe flex flex-col overflow-x-hidden">
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
 
-      {/* Calm Editorial Top Bar */}
-      <header className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0e1628]">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-          <button onClick={() => go('home')} className="flex items-center gap-2.5 text-left focus:outline-none">
-            <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-9 w-9 rounded-lg object-cover ring-1 ring-slate-200 dark:ring-slate-700" />
-            <div>
-              <h1 className="text-[15px] font-bold leading-none text-slate-900 sm:text-base dark:text-white">
-                পুলিশ প্রস্তুতি প্রো
+      {/* Modern Frosted Glass Header */}
+      <header className="no-print sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 shadow-[0_1px_12px_rgba(15,23,42,0.03)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-[#0d1526]/85">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-3.5 sm:px-6">
+          <button onClick={() => go('home')} className="flex min-w-0 items-center gap-2.5 text-left focus:outline-none">
+            <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-9.5 w-9.5 shrink-0 rounded-xl object-cover shadow-sm ring-1 ring-amber-500/25" />
+            <div className="min-w-0">
+              <h1 className="truncate text-[15px] font-bold leading-none text-slate-900 sm:text-base dark:text-white">
+                পুলিশ প্রস্তুতি <span className="text-[#b47b0e] dark:text-amber-400">প্রো</span>
               </h1>
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="mt-1 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 নিয়োগ ও পদোন্নতি সহায়ক
               </p>
             </div>
           </button>
 
-          {/* Underlined Editorial Desktop Nav */}
-          <nav className="hidden h-full items-center gap-6 md:flex">
+          {/* Segmented Modern Desktop Nav */}
+          <nav className="hidden items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-100/75 p-1 md:flex dark:border-slate-700/70 dark:bg-slate-900/70">
             {NAV.map((n) => {
               const active = tab === n.id;
               return (
                 <button
                   key={n.id}
                   onClick={() => go(n.id)}
-                  className={`relative flex h-full items-center text-sm font-semibold transition ${
+                  className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-sm font-semibold transition ${
                     active
-                      ? 'text-[#0e2444] dark:text-amber-400'
+                      ? 'bg-white text-[#0e2444] shadow-xs ring-1 ring-slate-200/70 dark:bg-[#1a2640] dark:text-amber-400 dark:ring-slate-700'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   {n.label}
-                  {active && (
-                    <span className="absolute right-0 bottom-0 left-0 h-0.5 bg-[#0e2444] dark:bg-amber-400" />
-                  )}
                 </button>
               );
             })}
@@ -381,19 +378,21 @@ export default function App() {
 
                 <div className="grid grid-cols-2 gap-2.5">
                   {[
-                    { label: 'নিয়োগ যাচাই', id: 'recruit', icon: UserPlus },
-                    { label: 'বিগত প্রশ্ন', id: 'exam', icon: BookOpen },
-                    { label: 'বিপি ফর্ম', id: 'law', icon: Scale },
-                    { label: 'ড্রাফটিং ও PDF', id: 'draft', icon: FileText },
+                    { label: 'নিয়োগ যাচাই', id: 'recruit', icon: UserPlus, tone: 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300' },
+                    { label: 'বিগত প্রশ্ন', id: 'exam', icon: BookOpen, tone: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' },
+                    { label: 'বিপি ফর্ম', id: 'law', icon: Scale, tone: 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300' },
+                    { label: 'ড্রাফটিং ও PDF', id: 'draft', icon: FileText, tone: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
                   ].map((q) => {
                     const Icon = q.icon;
                     return (
                       <button
                         key={q.id}
                         onClick={() => go(q.id)}
-                        className="flex flex-col items-start gap-2 rounded-xl border border-slate-200/90 bg-white p-3.5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-800 dark:bg-[#11192b] dark:hover:border-amber-400/60"
+                        className="group flex flex-col items-start gap-2.5 rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.03)] transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-[#11192b] dark:hover:border-slate-700"
                       >
-                        <Icon className="h-4 w-4 text-[#0e2444] dark:text-amber-400" />
+                        <span className={`flex h-8 w-8 items-center justify-center rounded-xl transition group-hover:scale-105 ${q.tone}`}>
+                          <Icon className="h-4 w-4" />
+                        </span>
                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{q.label}</span>
                       </button>
                     );
@@ -913,21 +912,35 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Editorial Footer */}
-      <footer className="no-print mt-10 border-t border-slate-200 bg-white pt-10 pb-24 md:pb-8 dark:border-slate-800 dark:bg-[#0e1628]">
-        <div className="mx-auto max-w-6xl px-4">
+      {/* Modern Refined Footer */}
+      <footer className="no-print mt-12 border-t border-slate-200/90 bg-white pt-10 pb-24 md:pb-8 dark:border-slate-800 dark:bg-[#0d1526]">
+        <div className="mx-auto max-w-6xl px-3.5 sm:px-6">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <div className="flex items-center gap-2.5">
-                <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-8 w-8 rounded-lg ring-1 ring-slate-200 dark:ring-slate-700" />
+                <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-9 w-9 rounded-xl shadow-sm ring-1 ring-amber-500/25" />
                 <div>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">পুলিশ প্রস্তুতি প্রো</p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    পুলিশ প্রস্তুতি <span className="text-[#b47b0e] dark:text-amber-400">প্রো</span>
+                  </p>
                   <p className="text-[11px] text-slate-500">নিয়োগ ও পদোন্নতি সহায়ক</p>
                 </div>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                 বাংলাদেশের পুলিশ নিয়োগ ও বিভাগীয় পদোন্নতি পরীক্ষার্থীদের জন্য পরিচ্ছন্ন ও অফলাইন-সমর্থিত প্রস্তুতি মাধ্যম।
               </p>
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
+                {['bkash', 'nagad', 'rocket', 'upay'].map((m) => (
+                  <button
+                    key={m}
+                    onClick={() => go('packs')}
+                    className="flex h-7 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white px-1 py-0.5 shadow-2xs transition hover:-translate-y-0.5 hover:border-slate-300"
+                    title={`${m.toUpperCase()} Send Money`}
+                  >
+                    <MfsLogo id={m} className="max-h-4 w-full" />
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div>
