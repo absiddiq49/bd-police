@@ -23,9 +23,9 @@ export default function SplashScreen({ onFinish }) {
       }`}
     >
       <img
-        src={`${import.meta.env.BASE_URL}favicon.svg?v=3`}
+        src={`${import.meta.env.BASE_URL}logo-512.png?v=4`}
         alt="পুলিশ প্রস্তুতি প্রো"
-        className="splash-shield h-26 w-26 drop-shadow-[0_14px_30px_rgba(245,158,11,0.38)] sm:h-30 sm:w-30"
+        className="splash-shield h-28 w-28 rounded-3xl shadow-2xl ring-1 ring-amber-400/30 sm:h-32 sm:w-32"
       />
       <h1 className="mt-5 text-2xl font-bold text-white sm:text-3xl">
         পুলিশ প্রস্তুতি <span className="text-amber-400">প্রো</span>
