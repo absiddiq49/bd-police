@@ -1,5 +1,5 @@
-const CACHE_NAME = 'bd-police-prep-v1';
-const CORE_ASSETS = ['./', './index.html', './favicon.svg', './manifest.webmanifest'];
+const CACHE_NAME = 'bd-police-prep-v2';
+const CORE_ASSETS = ['./', './index.html', './favicon.svg?v=2', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -16,20 +16,18 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Network-first so logo/UI updates show immediately, offline fallback to cache
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((res) => {
-          if (res && res.status === 200 && event.request.url.startsWith(self.location.origin)) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html'));
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && event.request.url.startsWith(self.location.origin)) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
   );
 });

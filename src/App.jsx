@@ -224,7 +224,7 @@ export default function App() {
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-[#0b1325]/95">
         <div className="mx-auto flex h-15 max-w-6xl items-center justify-between px-4">
           <button onClick={() => go('home')} className="flex items-center gap-2.5 text-left">
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="Logo" className="h-9 w-9 rounded-xl shadow-sm" />
+            <img src={`${import.meta.env.BASE_URL}favicon.svg?v=2`} alt="Logo" className="h-9 w-9 rounded-xl shadow-sm" />
             <div>
               <h1 className="text-base font-bold leading-none text-slate-900 dark:text-white">
                 পুলিশ প্রস্তুতি <span className="text-amber-500">প্রো</span>
