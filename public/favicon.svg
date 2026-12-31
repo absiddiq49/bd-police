@@ -1,30 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="ppBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#061224"/>
-      <stop offset="55%" stop-color="#0b254a"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
+    <linearGradient id="bgMain" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#051124"/>
+      <stop offset="55%" stop-color="#0b2854"/>
+      <stop offset="100%" stop-color="#1e40af"/>
     </linearGradient>
-    <linearGradient id="ppGold" x1="20" y1="14" x2="108" y2="114" gradientUnits="userSpaceOnUse">
+    <linearGradient id="goldRim" x1="18" y1="12" x2="110" y2="116" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="48%" stop-color="#f59e0b"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
       <stop offset="100%" stop-color="#b45309"/>
     </linearGradient>
+    <linearGradient id="shieldIn" x1="64" y1="20" x2="64" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f2f63"/>
+      <stop offset="100%" stop-color="#06162e"/>
+    </linearGradient>
+    <linearGradient id="bdGreen" x1="16" y1="40" x2="112" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
   </defs>
-  <!-- Rounded App Icon Base -->
-  <rect width="128" height="128" rx="28" fill="url(#ppBg)"/>
-  <!-- Subtle outer laurel / halo ring -->
-  <circle cx="64" cy="64" r="50" stroke="url(#ppGold)" stroke-width="2" stroke-dasharray="6 4" opacity="0.5"/>
-  <!-- Outer Police-inspired Shield -->
-  <path d="M64 15L101 29V61C101 84.5 85.4 102.4 64 111.5C42.6 102.4 27 84.5 27 61V29L64 15Z" fill="url(#ppGold)"/>
+
+  <!-- Modern Squircle App Tile -->
+  <rect width="128" height="128" rx="28" fill="url(#bgMain)"/>
+
+  <!-- Subtle BD-Inspired Emerald Laurel Wreath Arcs (Left & Right) -->
+  <path d="M22 46C17 62 21 86 42 103" stroke="url(#bdGreen)" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M106 46C111 62 107 86 86 103" stroke="url(#bdGreen)" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <!-- Small Gold Laurel Leaves -->
+  <circle cx="20" cy="57" r="3" fill="#fbbf24"/>
+  <circle cx="19" cy="70" r="3" fill="#fbbf24"/>
+  <circle cx="24" cy="83" r="3" fill="#fbbf24"/>
+  <circle cx="108" cy="57" r="3" fill="#fbbf24"/>
+  <circle cx="109" cy="70" r="3" fill="#fbbf24"/>
+  <circle cx="104" cy="83" r="3" fill="#fbbf24"/>
+
+  <!-- Outer Gold Shield -->
+  <path d="M64 14L100 28V60C100 82.8 84.8 100.6 64 109.5C43.2 100.6 28 82.8 28 60V28L64 14Z" fill="url(#goldRim)"/>
   <!-- Inner Deep Navy Shield -->
-  <path d="M64 21.5L94.5 33.2V60.5C94.5 80.2 81.2 95.3 64 103.2C46.8 95.3 33.5 80.2 33.5 60.5V33.2L64 21.5Z" fill="#081a33"/>
-  <!-- Top 5-point Merit Star -->
-  <polygon points="64,30 67.3,39.2 77,39.5 69.3,45.4 72.1,54.8 64,49.4 55.9,54.8 58.7,45.4 51,39.5 60.7,39.2" fill="url(#ppGold)"/>
-  <!-- Open Academic Book (Exam Prep Symbol) -->
-  <path d="M44 63C51 60.5 58 61.5 64 65C70 61.5 77 60.5 84 63V80.5C77 78 70 79 64 82.5C58 79 51 78 44 80.5V63Z" fill="#f8fafc"/>
-  <path d="M64 65V82.5" stroke="#0b254a" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- Green Verified Check Badge at bottom of shield -->
-  <circle cx="64" cy="91" r="10.5" fill="#10b981" stroke="#081a33" stroke-width="2.5"/>
-  <path d="M59.5 91.2L62.6 94.3L68.8 87.8" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 20.5L93.5 32V59.5C93.5 78.6 80.5 93.4 64 101.2C47.5 93.4 34.5 78.6 34.5 59.5V32L64 20.5Z" fill="url(#shieldIn)"/>
+
+  <!-- Subtle BD Crimson Accent Dot behind Star -->
+  <circle cx="64" cy="43" r="14" fill="#dc2626" opacity="0.85"/>
+  <!-- Golden 5-point Merit Star -->
+  <polygon points="64,31 67.4,40 77,40.3 69.3,46.1 72,55.2 64,49.9 56,55.2 58.7,46.1 51,40.3 60.6,40" fill="#fef08a"/>
+
+  <!-- Open Academic Book (Exam Preparation Symbol) -->
+  <path d="M43 63C50.5 60 58 61 64 64.8C70 61 77.5 60 85 63V81C77.5 78 70 79 64 82.8C58 79 50.5 78 43 81V63Z" fill="#ffffff"/>
+  <path d="M64 64.8V82.8" stroke="#0b2854" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Crisp Verified Emerald Check Badge -->
+  <circle cx="64" cy="94" r="11" fill="#10b981" stroke="#06162e" stroke-width="2.8"/>
+  <path d="M59.2 94.2L62.5 97.5L69.2 90.6" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
