@@ -226,7 +226,7 @@ export default function App() {
       <header className="no-print sticky top-0 z-30 border-b border-slate-200/70 bg-white/90 shadow-xs backdrop-blur-lg dark:border-slate-800/80 dark:bg-[#091224]/90">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <button onClick={() => go('home')} className="flex items-center gap-2.5 text-left focus:outline-none">
-            <img src={`${import.meta.env.BASE_URL}logo-192.png?v=4`} alt="Logo" className="h-10 w-10 rounded-xl shadow-md ring-1 ring-amber-400/30" />
+            <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-10 w-10 rounded-xl shadow-md ring-1 ring-amber-400/30" />
             <div>
               <h1 className="text-base font-bold leading-none text-slate-900 sm:text-lg dark:text-white">
                 পুলিশ প্রস্তুতি <span className="text-amber-500">প্রো</span>
@@ -840,7 +840,7 @@ export default function App() {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <button onClick={() => go('home')} className="flex items-center gap-2.5 text-left">
-                <img src={`${import.meta.env.BASE_URL}logo-192.png?v=4`} alt="Logo" className="h-9 w-9 rounded-xl shadow-md ring-1 ring-amber-400/30" />
+                <img src={`${import.meta.env.BASE_URL}logo-192.png?v=5`} alt="Logo" className="h-9 w-9 rounded-xl shadow-md ring-1 ring-amber-400/30" />
                 <div>
                   <p className="text-base font-bold text-slate-900 dark:text-white">
                     পুলিশ প্রস্তুতি <span className="text-amber-500">প্রো</span>

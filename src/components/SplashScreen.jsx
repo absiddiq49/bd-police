@@ -23,7 +23,7 @@ export default function SplashScreen({ onFinish }) {
       }`}
     >
       <img
-        src={`${import.meta.env.BASE_URL}logo-512.png?v=4`}
+        src={`${import.meta.env.BASE_URL}logo-512.png?v=5`}
         alt="পুলিশ প্রস্তুতি প্রো"
         className="splash-shield h-28 w-28 rounded-3xl shadow-2xl ring-1 ring-amber-400/30 sm:h-32 sm:w-32"
       />
