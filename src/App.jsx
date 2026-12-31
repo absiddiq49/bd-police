@@ -74,7 +74,7 @@ export default function App() {
   const [tab, setTab] = useState('home');
   const [dark, setDark] = useState(() => loadJson('bp_dark', false));
   const [access, setAccess] = useState(() =>
-    loadJson('bp_access', { remainingExams: 1, examPackActive: false, pdfUnlocked: false })
+    loadJson('bp_access', { remainingExams: 1, examPackActive: false, pdfUnlocked: false, trialExpiresAt: 0 })
   );
   const [checked, setChecked] = useState(() => loadJson('bp_checklist', []));
   const [bookmarks, setBookmarks] = useState(() => loadJson('bp_bookmarks', []));
@@ -99,6 +99,7 @@ export default function App() {
 
   const [checkoutPlan, setCheckoutPlan] = useState(null);
   const [showPdf, setShowPdf] = useState(false);
+  const [pdfPreviewOnly, setPdfPreviewOnly] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
   const [onlySaved, setOnlySaved] = useState(false);
@@ -217,6 +218,30 @@ export default function App() {
     const pct = examQs.length ? Math.round((score / examQs.length) * 100) : 0;
     return { correct, wrong, skipped, score, pct, passed: pct >= 50 };
   }, [examQs, examAns, negEnabled]);
+
+  const trialDaysLeft = access.trialExpiresAt
+    ? Math.max(0, Math.ceil((access.trialExpiresAt - Date.now()) / (1000 * 60 * 60 * 24)))
+    : 0;
+  const trialActive = trialDaysLeft > 0;
+
+  const activateTrial = () => {
+    if (access.trialExpiresAt) return;
+    setAccess((p) => ({
+      ...p,
+      remainingExams: p.remainingExams + 2,
+      trialExpiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000,
+    }));
+  };
+
+  const openPdfFull = () => {
+    setPdfPreviewOnly(false);
+    setShowPdf(true);
+  };
+
+  const openPdfPreview = () => {
+    setPdfPreviewOnly(true);
+    setShowPdf(true);
+  };
 
   const handleUnlocked = (planId) => {
     if (planId === 'exam-49') {
@@ -820,14 +845,29 @@ export default function App() {
               </div>
               {access.pdfUnlocked ? (
                 <button
-                  onClick={() => setShowPdf(true)}
+                  onClick={openPdfFull}
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white sm:w-auto"
                 >
                   <Download className="h-4 w-4" /> PDF ডাউনলোড
                 </button>
+              ) : trialActive ? (
+                <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                  <button
+                    onClick={openPdfPreview}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    <Eye className="h-4 w-4" /> ফ্রি প্রিভিউ
+                  </button>
+                  <button
+                    onClick={() => setCheckoutPlan(POLICE_PLANS.find((p) => p.id === 'pdf-99'))}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0e2444] px-4 py-2.5 text-sm font-bold text-white dark:bg-amber-400 dark:text-slate-950"
+                  >
+                    <Lock className="h-4 w-4" /> ৳৯৯ সম্পূর্ণ PDF
+                  </button>
+                </div>
               ) : (
                 <button
-                  onClick={() => setCheckoutPlan(POLICE_PLANS[1])}
+                  onClick={() => setCheckoutPlan(POLICE_PLANS.find((p) => p.id === 'pdf-99'))}
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0e2444] px-4 py-2.5 text-sm font-bold text-white sm:w-auto dark:bg-amber-400 dark:text-slate-950"
                 >
                   <Lock className="h-4 w-4" /> ৳৯৯ দিয়ে আনলক
@@ -861,20 +901,30 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid gap-5 md:grid-cols-3">
               {POLICE_PLANS.map((plan) => {
+                const isTrial = plan.id === 'trial-7';
                 const isPdf = plan.id === 'pdf-99';
                 const unlocked = isPdf && access.pdfUnlocked;
+                const trialUsed = isTrial && !!access.trialExpiresAt;
                 return (
                   <div
                     key={plan.id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#11192b]"
+                    className={`flex flex-col justify-between rounded-2xl border bg-white p-6 dark:bg-[#11192b] ${
+                      isTrial
+                        ? 'border-emerald-300 dark:border-emerald-800/70'
+                        : 'border-slate-200 dark:border-slate-800'
+                    }`}
                   >
                     <div>
-                      <p className="text-[11px] font-semibold text-[#b47b0e] dark:text-amber-400">{plan.badge}</p>
+                      <p className={`text-[11px] font-semibold ${isTrial ? 'text-emerald-700 dark:text-emerald-400' : 'text-[#b47b0e] dark:text-amber-400'}`}>
+                        {isTrial && trialActive ? `চালু আছে · আর ${trialDaysLeft} দিন বাকি` : plan.badge}
+                      </p>
                       <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">{plan.name}</h3>
                       <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{plan.desc}</p>
-                      <p className="mt-4 font-mono text-3xl font-bold text-slate-900 dark:text-white">৳{plan.price}</p>
+                      <p className="mt-4 font-mono text-3xl font-bold text-slate-900 dark:text-white">
+                        {plan.price === 0 ? '৳০' : `৳${plan.price}`}
+                      </p>
                       <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700 dark:border-slate-800 dark:text-slate-300">
                         {plan.features.map((f, i) => (
                           <li key={i} className="flex items-start gap-2">
@@ -884,18 +934,36 @@ export default function App() {
                         ))}
                       </ul>
                     </div>
-                    <button
-                      onClick={() => (unlocked ? setShowPdf(true) : setCheckoutPlan(plan))}
-                      className={`mt-6 w-full rounded-lg py-2.5 text-sm font-bold transition ${
-                        unlocked
-                          ? 'bg-emerald-600 text-white'
-                          : isPdf
-                          ? 'bg-[#c88a14] text-slate-950 hover:bg-[#d8981c]'
-                          : 'bg-[#0e2444] text-white hover:brightness-110'
-                      }`}
-                    >
-                      {unlocked ? 'সাজেশন PDF ডাউনলোড করুন' : `৳${plan.price} Send Money`}
-                    </button>
+                    {isTrial ? (
+                      trialUsed ? (
+                        <button
+                          onClick={openPdfPreview}
+                          className="mt-6 w-full rounded-lg border border-emerald-300 bg-emerald-50 py-2.5 text-sm font-bold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300"
+                        >
+                          {trialActive ? 'সাজেশন ফ্রি প্রিভিউ দেখুন' : 'ট্রায়াল শেষ · পেইড নিন'}
+                        </button>
+                      ) : (
+                        <button
+                          onClick={activateTrial}
+                          className="mt-6 w-full rounded-lg bg-emerald-600 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700"
+                        >
+                          ফ্রি ৭ দিন শুরু করুন
+                        </button>
+                      )
+                    ) : (
+                      <button
+                        onClick={() => (unlocked ? openPdfFull() : setCheckoutPlan(plan))}
+                        className={`mt-6 w-full rounded-lg py-2.5 text-sm font-bold transition ${
+                          unlocked
+                            ? 'bg-emerald-600 text-white'
+                            : isPdf
+                            ? 'bg-[#c88a14] text-slate-950 hover:bg-[#d8981c]'
+                            : 'bg-[#0e2444] text-white hover:brightness-110'
+                        }`}
+                      >
+                        {unlocked ? 'সাজেশন PDF ডাউনলোড করুন' : `৳${plan.price} Send Money`}
+                      </button>
+                    )}
                   </div>
                 );
               })}
@@ -1024,7 +1092,16 @@ export default function App() {
       <CheckoutModal plan={checkoutPlan} onClose={() => setCheckoutPlan(null)} onUnlocked={handleUnlocked} />
       <SearchDrawer open={searchOpen} onClose={() => setSearchOpen(false)} onJump={go} />
       <InstallModal open={installOpen} onClose={() => setInstallOpen(false)} installPrompt={installPrompt} onInstall={handleInstall} />
-      {showPdf && <SuggestionPdfModal onClose={() => setShowPdf(false)} />}
+      {showPdf && (
+        <SuggestionPdfModal
+          previewOnly={pdfPreviewOnly}
+          onClose={() => setShowPdf(false)}
+          onUpgrade={() => {
+            setShowPdf(false);
+            setCheckoutPlan(POLICE_PLANS.find((p) => p.id === 'pdf-99'));
+          }}
+        />
+      )}
     </div>
   );
 }
