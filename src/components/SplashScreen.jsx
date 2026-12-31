@@ -4,8 +4,8 @@ export default function SplashScreen({ onFinish }) {
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setExiting(true), 1350);
-    const t2 = setTimeout(() => onFinish?.(), 1750);
+    const t1 = setTimeout(() => setExiting(true), 1050);
+    const t2 = setTimeout(() => onFinish?.(), 1380);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -16,25 +16,25 @@ export default function SplashScreen({ onFinish }) {
     <div
       onClick={() => {
         setExiting(true);
-        setTimeout(() => onFinish?.(), 200);
+        setTimeout(() => onFinish?.(), 180);
       }}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-[#061224] via-[#0b1f3a] to-[#1e3a8a] px-6 text-white transition-all duration-400 ${
-        exiting ? 'pointer-events-none scale-105 opacity-0' : 'opacity-100'
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#091426] px-6 text-white transition-opacity duration-300 ${
+        exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
       <img
         src={`${import.meta.env.BASE_URL}logo-512.png?v=5`}
         alt="পুলিশ প্রস্তুতি প্রো"
-        className="splash-shield h-28 w-28 rounded-3xl shadow-2xl ring-1 ring-amber-400/30 sm:h-32 sm:w-32"
+        className="splash-shield h-26 w-26 rounded-[22px] shadow-2xl ring-1 ring-amber-400/25 sm:h-28 sm:w-28"
       />
-      <h1 className="mt-5 text-2xl font-bold text-white sm:text-3xl">
-        পুলিশ প্রস্তুতি <span className="text-amber-400">প্রো</span>
+      <h1 className="mt-5 text-xl font-bold text-white sm:text-2xl">
+        পুলিশ প্রস্তুতি প্রো
       </h1>
-      <p className="mt-1 text-xs font-medium text-blue-100 sm:text-sm">
-        নিয়োগ · পদোন্নতি · আইন · ড্রাফটিং — এক প্ল্যাটফর্মে
+      <p className="mt-1 text-xs text-slate-400">
+        নিয়োগ · পদোন্নতি · আইন ও ড্রাফটিং
       </p>
-      <div className="mt-6 h-1.5 w-44 overflow-hidden rounded-full bg-white/15">
-        <div className="splash-bar h-full rounded-full bg-gradient-to-r from-amber-300 via-amber-500 to-emerald-400" />
+      <div className="mt-6 h-[2px] w-36 overflow-hidden rounded-full bg-white/10">
+        <div className="splash-bar h-full rounded-full bg-[#c88a14]" />
       </div>
     </div>
   );

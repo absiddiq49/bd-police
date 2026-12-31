@@ -97,6 +97,27 @@ export default function App() {
 
   const [checkoutPlan, setCheckoutPlan] = useState(null);
   const [showPdf, setShowPdf] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState(null);
+
+  useEffect(() => {
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    return () => window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+  }, []);
+
+  const handleInstall = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    try {
+      await installPrompt.userChoice;
+    } catch {
+      // ignore
+    }
+    setInstallPrompt(null);
+  };
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -256,18 +277,28 @@ export default function App() {
             })}
           </nav>
 
-          <button
-            onClick={() => setDark(!dark)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-            aria-label="থিম পরিবর্তন"
-          >
-            {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
+          <div className="flex items-center gap-2">
+            {installPrompt && (
+              <button
+                onClick={handleInstall}
+                className="hidden items-center gap-1.5 rounded-lg bg-[#0e2444] px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110 sm:inline-flex dark:bg-amber-400 dark:text-slate-950"
+              >
+                <Download className="h-3.5 w-3.5" /> ইনস্টল করুন
+              </button>
+            )}
+            <button
+              onClick={() => setDark(!dark)}
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              aria-label="থিম পরিবর্তন"
+            >
+              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6 sm:py-8">
+      <main key={tab} className="view-enter mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6 sm:py-8">
         {/* HOME — Editorial Companion Layout */}
         {tab === 'home' && (
           <>

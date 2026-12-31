@@ -11,6 +11,10 @@
     font-synthesis-weight: none;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
     max-width: 100%;
@@ -80,6 +84,21 @@
 
 .splash-bar {
   animation: bar-fill 1.2s ease-out forwards;
+}
+
+@keyframes view-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: view-fade 0.22s ease-out;
 }
 
 .pb-safe {
