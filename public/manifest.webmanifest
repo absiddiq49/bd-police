@@ -1,0 +1,21 @@
+{
+  "name": "পুলিশ পদোন্নতি গাইড (BD Police Prep)",
+  "short_name": "পুলিশ গাইড",
+  "description": "বাংলাদেশ পুলিশ বিভাগীয় পদোন্নতি পরীক্ষার জন্য PRB, CrPC, পেনাল কোড, সাক্ষ্য আইন, বিপি ফর্ম, ড্রাফটিং ও MCQ প্রস্তুতি অ্যাপ।",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1f3a",
+  "theme_color": "#0b1f3a",
+  "lang": "bn",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

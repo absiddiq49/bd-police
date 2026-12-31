@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="pgBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071529"/>
+      <stop offset="60%" stop-color="#0f2952"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="pgGold" x1="28" y1="18" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#pgBg)"/>
+  <!-- Outer Shield -->
+  <path d="M64 16L102 31V63C102 86.5 85.8 103.8 64 112C42.2 103.8 26 86.5 26 63V31L64 16Z" fill="url(#pgGold)"/>
+  <!-- Inner Navy Shield -->
+  <path d="M64 23L95 35.5V62.5C95 81.8 81.6 96.5 64 103.8C46.4 96.5 33 81.8 33 62.5V35.5L64 23Z" fill="#0b1f3a"/>
+  <!-- Star + Book Check Emblem -->
+  <polygon points="64,34 68.2,45.5 80.5,45.8 70.7,53.2 74.2,64.8 64,58 53.8,64.8 57.3,53.2 47.5,45.8 59.8,45.5" fill="url(#pgGold)"/>
+  <!-- Verified Check Bar -->
+  <path d="M51 77L60 86L79 67" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
