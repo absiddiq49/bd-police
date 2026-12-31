@@ -12,6 +12,16 @@ const TRACK_RULES = {
   asp: { minAge: 21, maxAge: 32, minEdu: 3, maleH: 64, femaleH: 60, maleChest: 31, mustUnmarried: false },
 };
 
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+function normalizeDigits(val) {
+  return String(val || '').replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));
+}
+
+function parseFlexNumber(val) {
+  const normalized = normalizeDigits(val).replace(/[^\d.]/g, '');
+  return normalized === '' ? NaN : parseFloat(normalized);
+}
+
 function calcExactAge(dobStr, refStr) {
   if (!dobStr || !refStr) return null;
   const dob = new Date(dobStr);
@@ -63,16 +73,17 @@ export default function RecruitmentTab() {
       return;
     }
 
-    const fVal = parseFloat(feet);
-    const iVal = parseFloat(inches);
+    const fVal = parseFlexNumber(feet);
+    const iVal = parseFlexNumber(inches);
     if (Number.isNaN(fVal) || fVal < 3 || fVal > 8 || Number.isNaN(iVal) || iVal < 0 || iVal > 11) {
-      setFormError('সঠিক উচ্চতা লিখুন (ফুট ৩–৮, ইঞ্চি ০–১১)।');
+      setFormError('সঠিক উচ্চতা লিখুন — বাংলা বা ইংরেজিতে (ফুট ৩–৮ / 3–8, ইঞ্চি ০–১১ / 0–11)।');
       setResult(null);
       return;
     }
 
     const totalIn = fVal * 12 + iVal;
-    const chestVal = parseFloat(chest) || 0;
+    const chestParsed = parseFlexNumber(chest);
+    const chestVal = Number.isNaN(chestParsed) ? 0 : chestParsed;
     const eduVal = EDU_LEVEL[education] || 0;
 
     const evaluations = RECRUITMENT_TRACKS.map((t) => {
@@ -183,8 +194,8 @@ export default function RecruitmentTab() {
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#0e2444] focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               >
                 <option value="">নির্বাচন করুন</option>
-                <option value="male">পুরুষ</option>
-                <option value="female">নারী</option>
+                <option value="male">পুরুষ (Male)</option>
+                <option value="female">নারী (Female)</option>
               </select>
             </div>
 
@@ -210,13 +221,11 @@ export default function RecruitmentTab() {
                 উচ্চতা (ফুট) <span className="text-rose-500">*</span>
               </label>
               <input
-                type="number"
+                type="text"
                 inputMode="numeric"
-                min={3}
-                max={8}
                 value={feet}
                 onChange={(e) => setFeet(e.target.value)}
-                placeholder="যেমন: 5"
+                placeholder="যেমন: ৫ বা 5"
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#0e2444] focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
@@ -226,13 +235,11 @@ export default function RecruitmentTab() {
                 উচ্চতা (ইঞ্চি) <span className="text-rose-500">*</span>
               </label>
               <input
-                type="number"
+                type="text"
                 inputMode="numeric"
-                min={0}
-                max={11}
                 value={inches}
                 onChange={(e) => setInches(e.target.value)}
-                placeholder="যেমন: 6"
+                placeholder="যেমন: ৬ বা 6"
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#0e2444] focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
@@ -242,13 +249,11 @@ export default function RecruitmentTab() {
                 বুক স্বাভাবিক (ইঞ্চি) <span className="text-slate-400">(ঐচ্ছিক)</span>
               </label>
               <input
-                type="number"
+                type="text"
                 inputMode="numeric"
-                min={20}
-                max={60}
                 value={chest}
                 onChange={(e) => setChest(e.target.value)}
-                placeholder="যেমন: 32"
+                placeholder="যেমন: ৩২ বা 32"
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#0e2444] focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
@@ -263,8 +268,8 @@ export default function RecruitmentTab() {
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#0e2444] focus:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               >
                 <option value="">নির্বাচন করুন</option>
-                <option value="unmarried">অবিবাহিত</option>
-                <option value="married">বিবাহিত</option>
+                <option value="unmarried">অবিবাহিত (Unmarried)</option>
+                <option value="married">বিবাহিত (Married)</option>
               </select>
             </div>
           </div>
