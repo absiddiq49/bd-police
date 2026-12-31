@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CheckCircle2, XCircle, ExternalLink, Eye, EyeOff, RotateCcw, AlertCircle } from 'lucide-react';
 import { RECRUITMENT_TRACKS, RECRUITMENT_MCQS } from '../data/policeData';
 
@@ -22,11 +22,24 @@ function parseFlexNumber(val) {
   return normalized === '' ? NaN : parseFloat(normalized);
 }
 
+function parseLocalDate(str) {
+  if (!str) return null;
+  const normalized = normalizeDigits(str).trim();
+  const m = normalized.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) {
+    const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return Number.isNaN(dt.getTime()) ? null : dt;
+  }
+  const dt = new Date(normalized);
+  return Number.isNaN(dt.getTime()) ? null : dt;
+}
+
 function calcExactAge(dobStr, refStr) {
-  if (!dobStr || !refStr) return null;
-  const dob = new Date(dobStr);
-  const ref = new Date(refStr);
-  if (Number.isNaN(dob.getTime()) || Number.isNaN(ref.getTime()) || ref < dob) return null;
+  if (!dobStr) return null;
+  const dob = parseLocalDate(dobStr);
+  const now = new Date();
+  const ref = refStr ? parseLocalDate(refStr) : new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (!dob || !ref || ref < dob) return null;
   let years = ref.getFullYear() - dob.getFullYear();
   let months = ref.getMonth() - dob.getMonth();
   let days = ref.getDate() - dob.getDate();
@@ -38,7 +51,7 @@ function calcExactAge(dobStr, refStr) {
     years -= 1;
     months += 12;
   }
-  return { years, months, days };
+  return { years, months, days, usedToday: !refStr };
 }
 
 export default function RecruitmentTab() {
@@ -54,35 +67,36 @@ export default function RecruitmentTab() {
 
   const [formError, setFormError] = useState('');
   const [result, setResult] = useState(null);
+  const resultRef = useRef(null);
 
   const [picked, setPicked] = useState({});
   const [revealed, setRevealed] = useState({});
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!dob || !refDate || !gender || !education || !feet || inches === '' || !marital) {
-      setFormError('দয়া করে জন্মতারিখ, সার্কুলারের তারিখ, লিঙ্গ, শিক্ষাগত যোগ্যতা, উচ্চতা ও বৈবাহিক অবস্থা পূরণ করুন।');
+    if (!dob || !gender || !education || !feet.trim()) {
+      setFormError('দয়া করে জন্মতারিখ, লিঙ্গ, শিক্ষাগত যোগ্যতা ও উচ্চতা (ফুট) পূরণ করুন।');
       setResult(null);
       return;
     }
 
     const age = calcExactAge(dob, refDate);
     if (!age) {
-      setFormError('সঠিক জন্মতারিখ ও সার্কুলারের শেষ তারিখ দিন (শেষ তারিখ জন্মতারিখের পর হতে হবে)।');
+      setFormError('সঠিক জন্মতারিখ ও সার্কুলারের তারিখ দিন (সার্কুলারের তারিখ জন্মতারিখের পরে হতে হবে)।');
       setResult(null);
       return;
     }
 
     const fVal = parseFlexNumber(feet);
-    const iVal = parseFlexNumber(inches);
-    if (Number.isNaN(fVal) || fVal < 3 || fVal > 8 || Number.isNaN(iVal) || iVal < 0 || iVal > 11) {
+    const iParsed = inches.trim() === '' ? 0 : parseFlexNumber(inches);
+    if (Number.isNaN(fVal) || fVal < 3 || fVal > 8 || Number.isNaN(iParsed) || iParsed < 0 || iParsed > 11) {
       setFormError('সঠিক উচ্চতা লিখুন — বাংলা বা ইংরেজিতে (ফুট ৩–৮ / 3–8, ইঞ্চি ০–১১ / 0–11)।');
       setResult(null);
       return;
     }
 
-    const totalIn = fVal * 12 + iVal;
-    const chestParsed = parseFlexNumber(chest);
+    const totalIn = fVal * 12 + iParsed;
+    const chestParsed = chest.trim() === '' ? 0 : parseFlexNumber(chest);
     const chestVal = Number.isNaN(chestParsed) ? 0 : chestParsed;
     const eduVal = EDU_LEVEL[education] || 0;
 
@@ -93,7 +107,7 @@ export default function RecruitmentTab() {
       const ageOk =
         (age.years > rule.minAge || (age.years === rule.minAge && (age.months > 0 || age.days >= 0))) &&
         (age.years < rule.maxAge || (age.years === rule.maxAge && age.months === 0 && age.days === 0));
-      if (!ageOk) reasons.push(`বয়স ${rule.minAge}–${rule.maxAge} বছর হতে হবে`);
+      if (!ageOk) reasons.push(`বয়স ${rule.minAge}–${rule.maxAge} বছর হতে হবে (আপনার ${age.years} বছর)`);
 
       const reqH = gender === 'male' ? rule.maleH : rule.femaleH;
       const heightOk = totalIn >= reqH;
@@ -106,7 +120,7 @@ export default function RecruitmentTab() {
       if (!chestOk) reasons.push(`বুক স্বাভাবিক ${rule.maleChest}"+ প্রয়োজন`);
 
       const maritalOk = !rule.mustUnmarried || marital === 'unmarried';
-      if (!maritalOk) reasons.push('এই পদের জন্য অবিবাহিত হতে হবে');
+      if (!maritalOk) reasons.push(marital === '' ? 'বৈবাহিক অবস্থা (অবিবাহিত) সিলেক্ট করুন' : 'এই পদের জন্য অবিবাহিত হতে হবে');
 
       return {
         track: t,
@@ -120,7 +134,9 @@ export default function RecruitmentTab() {
       age,
       evaluations,
       eligibleCount: evaluations.filter((ev) => ev.eligible).length,
+      heightText: `${Math.floor(totalIn / 12)}'${Math.round(totalIn % 12)}"`,
     });
+    setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
   };
 
   const handleReset = () => {
@@ -174,7 +190,7 @@ export default function RecruitmentTab() {
 
             <div>
               <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400">
-                সার্কুলারের শেষ তারিখ <span className="text-rose-500">*</span>
+                সার্কুলারের তারিখ <span className="text-slate-400">(খালি থাকলে আজ)</span>
               </label>
               <input
                 type="date"
@@ -232,7 +248,7 @@ export default function RecruitmentTab() {
 
             <div>
               <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400">
-                উচ্চতা (ইঞ্চি) <span className="text-rose-500">*</span>
+                উচ্চতা (ইঞ্চি) <span className="text-slate-400">(খালি থাকলে ০)</span>
               </label>
               <input
                 type="text"
@@ -295,13 +311,14 @@ export default function RecruitmentTab() {
 
           {/* Result Shown ONLY After Submit */}
           {result && (
-            <div className="mt-5 border-t border-slate-100 pt-5 dark:border-slate-800">
+            <div ref={resultRef} className="mt-5 border-t border-slate-100 pt-5 dark:border-slate-800">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                 <p className="text-slate-600 dark:text-slate-300">
-                  আপনার সঠিক বয়স:{' '}
+                  বয়স ({result.age.usedToday ? 'আজ অনুযায়ী' : 'সার্কুলার অনুযায়ী'}):{' '}
                   <strong className="text-slate-900 dark:text-white">
                     {result.age.years} বছর {result.age.months} মাস {result.age.days} দিন
-                  </strong>
+                  </strong>{' '}
+                  · উচ্চতা: <strong className="font-mono text-slate-900 dark:text-white">{result.heightText}</strong>
                 </p>
                 <span className={`rounded-full px-3 py-1 text-xs font-bold ${result.eligibleCount > 0 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300'}`}>
                   যোগ্য পদ: {result.eligibleCount} / ৪টি
