@@ -80,8 +80,8 @@ export default function RecruitmentTab() {
   return (
     <div className="space-y-8">
       {/* Editorial Manual Eligibility Checker */}
-      <section className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#11192b]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+      <section className="rounded-2xl border border-slate-200/90 bg-white shadow-[0_2px_8px_rgba(15,23,42,0.03)] dark:border-slate-800 dark:bg-[#11192b]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/60 px-4 py-3.5 sm:px-5 sm:py-4 dark:border-slate-800 dark:bg-slate-900/40">
           <div>
             <h2 className="text-base font-bold text-slate-900 sm:text-lg dark:text-white">
               নিয়োগ যোগ্যতা যাচাইকারী

@@ -298,63 +298,65 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main key={tab} className="view-enter mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6 sm:py-8">
-        {/* HOME — Editorial Companion Layout */}
+      <main key={tab} className="view-enter mx-auto w-full max-w-6xl flex-1 space-y-6 px-3.5 py-5 sm:space-y-8 sm:px-6 sm:py-8">
+        {/* HOME — Light, Airy & Modern */}
         {tab === 'home' && (
           <>
-            <section className="grid gap-5 lg:grid-cols-12">
-              {/* Main Calm Navy Overview Panel */}
-              <div className="flex flex-col justify-between rounded-2xl bg-[#0e2444] p-6 text-white lg:col-span-8 sm:p-8">
+            <section className="grid gap-4 sm:gap-5 lg:grid-cols-12">
+              {/* Light Modern Overview Card */}
+              <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-8 lg:col-span-8 dark:border-slate-800 dark:bg-[#11192b]">
                 <div>
-                  <p className="text-xs font-medium text-amber-300">বাংলাদেশ পুলিশ ক্যারিয়ার ও পরীক্ষা প্রস্তুতি</p>
-                  <h2 className="mt-2 text-2xl font-bold leading-snug sm:text-3xl">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-800 dark:bg-blue-950/50 dark:text-amber-300">
+                    বাংলাদেশ পুলিশ নিয়োগ ও পদোন্নতি প্রস্তুতি
+                  </span>
+                  <h2 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:mt-4 sm:text-3xl dark:text-white">
                     নিয়োগ থেকে পদোন্নতি — সব প্রস্তুতি গুছিয়ে এক জায়গায়
                   </h2>
-                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-200">
+                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     TRC কনস্টেবল, ক্যাডেট SI, সার্জেন্ট ও ASP নিয়োগের ম্যানুয়াল যোগ্যতা যাচাই এবং বিভাগীয় পদোন্নতি পরীক্ষার PRB, CrPC, পেনাল কোড, বিপি ফর্ম ও ড্রাফটিং।
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                   <button
                     onClick={startExam}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#c88a14] px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-[#d8981c]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0e2444] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#16345f] sm:w-auto dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
                   >
                     <Play className="h-4 w-4" /> পদোন্নতি পরীক্ষা শুরু
                   </button>
                   <button
                     onClick={() => go('recruit')}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-300 hover:bg-slate-100 sm:w-auto dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
                     যোগ্যতা যাচাই করুন <ArrowUpRight className="h-4 w-4" />
                   </button>
                 </div>
 
-                <div className="mt-7 grid grid-cols-3 gap-4 border-t border-white/15 pt-5 text-xs">
+                <div className="mt-6 grid grid-cols-3 gap-3 border-t border-slate-100 pt-5 text-xs sm:gap-4 dark:border-slate-800">
                   <div>
-                    <p className="font-mono text-xl font-bold text-white">{access.remainingExams}</p>
-                    <p className="text-slate-300">বাকি পরীক্ষা</p>
+                    <p className="font-mono text-lg font-bold text-[#0e2444] sm:text-xl dark:text-white">{access.remainingExams}</p>
+                    <p className="text-slate-500 dark:text-slate-400">বাকি পরীক্ষা</p>
                   </div>
                   <div>
-                    <p className="font-mono text-xl font-bold text-white">{progressPct}%</p>
-                    <p className="text-slate-300">চেকলিস্ট সম্পন্ন</p>
+                    <p className="font-mono text-lg font-bold text-emerald-700 sm:text-xl dark:text-emerald-400">{progressPct}%</p>
+                    <p className="text-slate-500 dark:text-slate-400">চেকলিস্ট সম্পন্ন</p>
                   </div>
                   <div>
-                    <p className="font-mono text-xl font-bold text-white">{bookmarks.length}</p>
-                    <p className="text-slate-300">সংরক্ষিত প্রশ্ন</p>
+                    <p className="font-mono text-lg font-bold text-[#b47b0e] sm:text-xl dark:text-amber-400">{bookmarks.length}</p>
+                    <p className="text-slate-500 dark:text-slate-400">সংরক্ষিত প্রশ্ন</p>
                   </div>
                 </div>
               </div>
 
               {/* Right Column: Daily Section + Quick Access */}
-              <div className="flex flex-col gap-4 lg:col-span-4">
-                <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#11192b]">
+              <div className="flex flex-col gap-3.5 sm:gap-4 lg:col-span-4">
+                <div className="rounded-2xl border border-amber-200/70 bg-amber-50/45 p-5 shadow-[0_1px_4px_rgba(15,23,42,0.03)] dark:border-amber-900/40 dark:bg-amber-950/15">
                   <p className="text-[11px] font-semibold text-[#b47b0e] dark:text-amber-400">আজকের গুরুত্বপূর্ণ ধারা</p>
                   <h3 className="mt-1.5 text-base font-bold text-slate-900 dark:text-white">
                     {dailySection.law} · {dailySection.ref}
                   </h3>
                   <p className="mt-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300">{dailySection.title}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{dailySection.note}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{dailySection.note}</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
@@ -369,7 +371,7 @@ export default function App() {
                       <button
                         key={q.id}
                         onClick={() => go(q.id)}
-                        className="flex flex-col items-start gap-2 rounded-xl border border-slate-200 bg-white p-3.5 text-left transition hover:border-[#0e2444] dark:border-slate-800 dark:bg-[#11192b] dark:hover:border-amber-400"
+                        className="flex flex-col items-start gap-2 rounded-xl border border-slate-200/90 bg-white p-3.5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-800 dark:bg-[#11192b] dark:hover:border-amber-400/60"
                       >
                         <Icon className="h-4 w-4 text-[#0e2444] dark:text-amber-400" />
                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{q.label}</span>
@@ -775,22 +777,23 @@ export default function App() {
         {/* DRAFTING & PDF */}
         {tab === 'draft' && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0e2444] p-5 text-white">
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-blue-200/80 bg-blue-50/50 p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#11192b]">
               <div>
-                <h2 className="text-lg font-bold">সুপার কমন সাজেশন PDF (A4 প্রিন্টেবল)</h2>
-                <p className="text-xs text-slate-300">২৮+ ধারা, ৮টি বিপি ফর্ম, ২৪টি MCQ ও ৬টি ড্রাফটিং নমুনা এক ফাইলে।</p>
+                <p className="text-[11px] font-semibold text-blue-800 dark:text-amber-400">A4 প্রিন্টেবল সাজেশন</p>
+                <h2 className="mt-0.5 text-lg font-bold text-slate-900 dark:text-white">সুপার কমন সাজেশন PDF</h2>
+                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">২৮+ ধারা, ৮টি বিপি ফর্ম, ২৪টি MCQ ও ৬টি ড্রাফটিং নমুনা এক ফাইলে।</p>
               </div>
               {access.pdfUnlocked ? (
                 <button
                   onClick={() => setShowPdf(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white sm:w-auto"
                 >
                   <Download className="h-4 w-4" /> PDF ডাউনলোড
                 </button>
               ) : (
                 <button
                   onClick={() => setCheckoutPlan(POLICE_PLANS[1])}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#c88a14] px-4 py-2.5 text-sm font-bold text-slate-950"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#0e2444] px-4 py-2.5 text-sm font-bold text-white sm:w-auto dark:bg-amber-400 dark:text-slate-950"
                 >
                   <Lock className="h-4 w-4" /> ৳৯৯ দিয়ে আনলক
                 </button>
