@@ -18,23 +18,23 @@ export default function SplashScreen({ onFinish }) {
         setExiting(true);
         setTimeout(() => onFinish?.(), 180);
       }}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#091426] px-6 text-white transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-[#eff6ff] via-white to-[#dbeafe] px-6 text-slate-900 transition-opacity duration-300 ${
         exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
       <img
-        src={`${import.meta.env.BASE_URL}logo-512.png?v=9`}
+        src={`${import.meta.env.BASE_URL}logo-512.png?v=13`}
         alt="পুলিশ প্রস্তুতি প্রো"
-        className="splash-shield h-26 w-26 rounded-[22px] shadow-2xl ring-1 ring-amber-400/25 sm:h-28 sm:w-28"
+        className="splash-shield h-26 w-26 rounded-[24px] shadow-xl ring-1 ring-blue-200 sm:h-28 sm:w-28"
       />
-      <h1 className="mt-5 text-xl font-bold text-white sm:text-2xl">
+      <h1 className="mt-5 text-xl font-bold text-slate-900 sm:text-2xl">
         পুলিশ প্রস্তুতি প্রো
       </h1>
-      <p className="mt-1 text-xs text-slate-400">
+      <p className="mt-1 text-xs text-slate-500">
         নিয়োগ · পদোন্নতি · আইন ও ড্রাফটিং
       </p>
-      <div className="mt-6 h-[2px] w-36 overflow-hidden rounded-full bg-white/10">
-        <div className="splash-bar h-full rounded-full bg-[#c88a14]" />
+      <div className="mt-6 h-[3px] w-36 overflow-hidden rounded-full bg-blue-100">
+        <div className="splash-bar h-full rounded-full bg-[#1d4ed8]" />
       </div>
     </div>
   );
