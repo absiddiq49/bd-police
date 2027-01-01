@@ -277,7 +277,7 @@ export default function App() {
             <img src={`${import.meta.env.BASE_URL}logo-192.png?v=14`} alt="Logo" className="h-9.5 w-9.5 shrink-0 rounded-xl object-cover shadow-sm ring-1 ring-blue-200 dark:ring-blue-900" />
             <div className="min-w-0">
               <h1 className="truncate text-[15px] font-bold leading-none text-slate-900 sm:text-base dark:text-white">
-                পুলিশ প্রস্তুতি <span className="text-[#b47b0e] dark:text-amber-400">প্রো</span>
+                বিডি পুলিশ <span className="text-[#b47b0e] dark:text-amber-400">প্রস্তুতি</span>
               </h1>
               <p className="mt-1 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 নিয়োগ ও পদোন্নতি সহায়ক
@@ -1054,7 +1054,7 @@ export default function App() {
           </div>
 
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-4 text-[11px] text-slate-500 sm:flex-row dark:border-slate-800 dark:text-slate-400">
-            <p>© ২০২৬ পুলিশ প্রস্তুতি প্রো</p>
+            <p>© ২০২৬–২০২৭ বিডি পুলিশ প্রস্তুতি (BD Police Prostuti)</p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white"

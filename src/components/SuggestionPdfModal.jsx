@@ -43,7 +43,7 @@ export default function SuggestionPdfModal({ onClose, previewOnly = false, onUpg
               </span>
             )}
             <h1 className="text-2xl font-bold text-[#0b1f3a]">
-              পুলিশ প্রস্তুতি প্রো — সুপার কমন সাজেশন PDF
+              বিডি পুলিশ প্রস্তুতি — সুপার কমন সাজেশন PDF
             </h1>
             <p className="mt-1 text-xs text-slate-600">
               Constable → ASI · ASI → SI · SI → Inspector | PRB ১৯৪৩, CrPC ১৮৯৮, Penal Code ১৮৬০ ও ২০১৯–২০২৫ প্যাটার্ন

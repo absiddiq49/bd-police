@@ -28,7 +28,7 @@ export default function InstallModal({ open, onClose, installPrompt, onInstall }
             />
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                পুলিশ প্রস্তুতি প্রো — অ্যাপ ডাউনলোড
+                বিডি পুলিশ প্রস্তুতি — অ্যাপ ডাউনলোড
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Android · iPhone · Tablet · Desktop

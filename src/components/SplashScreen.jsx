@@ -24,11 +24,11 @@ export default function SplashScreen({ onFinish }) {
     >
       <img
         src={`${import.meta.env.BASE_URL}logo-512.png?v=14`}
-        alt="পুলিশ প্রস্তুতি প্রো"
+        alt="বিডি পুলিশ প্রস্তুতি"
         className="splash-shield h-26 w-26 rounded-[24px] shadow-xl ring-1 ring-blue-200 sm:h-28 sm:w-28"
       />
       <h1 className="mt-5 text-xl font-bold text-slate-900 sm:text-2xl">
-        পুলিশ প্রস্তুতি প্রো
+        বিডি পুলিশ প্রস্তুতি
       </h1>
       <p className="mt-1 text-xs text-slate-500">
         নিয়োগ · পদোন্নতি · আইন ও ড্রাফটিং
