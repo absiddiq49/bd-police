@@ -6,7 +6,7 @@ const OPT = ['ক', 'খ', 'গ', 'ঘ'];
 const EDU_LEVEL = { ssc: 1, hsc: 2, grad: 3, masters: 4 };
 
 const TRACK_RULES = {
-  trc: { minAge: 18, maxAge: 20, minEdu: 1, maleH: 66, femaleH: 62, maleChest: 31, mustUnmarried: false },
+  trc: { minAge: 18, maxAge: 20, minEdu: 1, maleH: 66, femaleH: 62, maleChest: 31, mustUnmarried: true },
   'cadet-si': { minAge: 19, maxAge: 27, minEdu: 3, maleH: 66, femaleH: 64, maleChest: 32, mustUnmarried: true },
   sergeant: { minAge: 19, maxAge: 27, minEdu: 3, maleH: 68, femaleH: 64, maleChest: 32, mustUnmarried: true },
   asp: { minAge: 21, maxAge: 32, minEdu: 3, maleH: 64, femaleH: 60, maleChest: 31, mustUnmarried: false },
