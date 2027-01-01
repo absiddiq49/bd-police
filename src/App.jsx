@@ -264,28 +264,29 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50/80 px-2.5 text-xs font-medium text-slate-600 transition hover:bg-slate-100 sm:px-3 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800"
               aria-label="অনুসন্ধান"
               title="ধারা, বিপি ফর্ম বা MCQ খুঁজুন"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">খুঁজুন...</span>
             </button>
             <button
               type="button"
               onClick={() => setInstallOpen(true)}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-[#0e2444] px-2.5 text-xs font-semibold text-white transition hover:bg-[#16345f] sm:px-3 dark:bg-amber-400 dark:text-slate-950"
-              aria-label="অ্যাপ ডাউনলোড"
-              title="অ্যাপ / APK ডাউনলোড"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50/80 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800"
+              aria-label="অ্যাপ ইনস্টল"
+              title="অ্যাপ ইনস্টল করুন"
             >
-              <Download className="h-3.5 w-3.5 shrink-0" />
-              <span className="hidden sm:inline">অ্যাপ / APK</span>
+              <Download className="h-4 w-4" />
             </button>
             <button
               onClick={() => setDark(!dark)}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50/80 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800"
               aria-label="থিম পরিবর্তন"
+              title={dark ? 'লাইট মোড' : 'ডার্ক মোড'}
             >
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {dark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
         </div>
@@ -298,25 +299,31 @@ export default function App() {
           <>
             <section className="grid gap-4 sm:gap-5 lg:grid-cols-12">
               {/* Light Modern Overview Card */}
-              <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-8 lg:col-span-8 dark:border-slate-800 dark:bg-[#11192b]">
+              <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_4px_20px_rgba(15,23,42,0.04)] sm:p-8 lg:col-span-8 dark:border-slate-800 dark:bg-[#11192b]">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-800 dark:bg-blue-950/50 dark:text-amber-300">
-                    বাংলাদেশ পুলিশ নিয়োগ ও পদোন্নতি প্রস্তুতি
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/70 bg-blue-50/80 px-3 py-1 text-[11px] font-semibold text-blue-800 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-amber-300">
+                    ১০০% ফ্রি · অফলাইন সাপোর্ট · সর্বশেষ সিলেবাস
                   </span>
-                  <h2 className="mt-3 text-xl font-bold leading-snug text-slate-900 sm:mt-4 sm:text-3xl dark:text-white">
+                  <h2 className="mt-3.5 text-xl font-bold leading-snug text-slate-900 sm:mt-4 sm:text-3xl dark:text-white">
                     নিয়োগ থেকে পদোন্নতি — সব প্রস্তুতি গুছিয়ে এক জায়গায়
                   </h2>
                   <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    TRC কনস্টেবল, ক্যাডেট SI, সার্জেন্ট ও ASP নিয়োগের ম্যানুয়াল যোগ্যতা যাচাই এবং বিভাগীয় পদোন্নতি পরীক্ষার PRB, CrPC, পেনাল কোড, বিপি ফর্ম ও ড্রাফটিং।
+                    TRC কনস্টেবল, ক্যাডেট SI, সার্জেন্ট ও ASP নিয়োগের যোগ্যতা যাচাই এবং বিভাগীয় পদোন্নতি পরীক্ষার PRB, CrPC, পেনাল কোড, বিপি ফর্ম ও ড্রাফটিং।
                   </p>
                 </div>
 
                 <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                   <button
                     onClick={startExam}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0e2444] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#16345f] sm:w-auto dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0e2444] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#16345f] active:scale-[0.99] sm:w-auto dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
                   >
                     <Play className="h-4 w-4" /> পদোন্নতি পরীক্ষা শুরু
+                  </button>
+                  <button
+                    onClick={() => go('recruit')}
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 active:scale-[0.99] sm:w-auto dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800"
+                  >
+                    <UserPlus className="h-4 w-4" /> নিয়োগ যোগ্যতা যাচাই
                   </button>
                 </div>
 
@@ -335,7 +342,7 @@ export default function App() {
                       setOnlySaved(true);
                       go('exam');
                     }}
-                    className="text-left focus:outline-none"
+                    className="cursor-pointer text-left focus:outline-none"
                   >
                     <p className="font-mono text-lg font-bold text-[#b47b0e] sm:text-xl dark:text-amber-400">{bookmarks.length}</p>
                     <p className="text-slate-500 underline-offset-2 hover:underline dark:text-slate-400">সংরক্ষিত প্রশ্ন</p>
@@ -345,7 +352,7 @@ export default function App() {
 
               {/* Right Column: Daily Section + Quick Access */}
               <div className="flex flex-col gap-3.5 sm:gap-4 lg:col-span-4">
-                <div className="rounded-2xl border border-amber-200/70 bg-amber-50/45 p-5 shadow-[0_1px_4px_rgba(15,23,42,0.03)] dark:border-amber-900/40 dark:bg-amber-950/15">
+                <div className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50/70 to-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-amber-900/40 dark:from-amber-950/20 dark:to-[#11192b]">
                   <p className="text-[11px] font-semibold text-[#b47b0e] dark:text-amber-400">আজকের গুরুত্বপূর্ণ ধারা</p>
                   <h3 className="mt-1.5 text-base font-bold text-slate-900 dark:text-white">
                     {dailySection.law} · {dailySection.ref}
@@ -356,22 +363,25 @@ export default function App() {
 
                 <div className="grid grid-cols-2 gap-2.5">
                   {[
-                    { label: 'নিয়োগ যাচাই', id: 'recruit', icon: UserPlus, tone: 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300' },
-                    { label: 'বিগত প্রশ্ন', id: 'exam', icon: BookOpen, tone: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' },
-                    { label: 'বিপি ফর্ম', id: 'law', icon: Scale, tone: 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300' },
-                    { label: 'ড্রাফটিং ও PDF', id: 'draft', icon: FileText, tone: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+                    { label: 'নিয়োগ যাচাই', sub: 'TRC · SI · সার্জেন্ট', id: 'recruit', icon: UserPlus, tone: 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300' },
+                    { label: 'বিগত প্রশ্ন', sub: `${POLICE_MCQS.length}টি মডেল MCQ`, id: 'exam', icon: BookOpen, tone: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' },
+                    { label: 'আইন ও ফর্ম', sub: `${BP_FORMS.length}টি বিপি ফর্ম`, id: 'law', icon: Scale, tone: 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300' },
+                    { label: 'ড্রাফটিং ও PDF', sub: 'ফ্রি A4 সাজেশন', id: 'draft', icon: FileText, tone: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
                   ].map((q) => {
                     const Icon = q.icon;
                     return (
                       <button
                         key={q.id}
                         onClick={() => go(q.id)}
-                        className="group flex flex-col items-start gap-2.5 rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-[0_1px_3px_rgba(15,23,42,0.03)] transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-[#11192b] dark:hover:border-slate-700"
+                        className="group flex cursor-pointer flex-col items-start gap-2 rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-[0_1px_4px_rgba(15,23,42,0.03)] transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-[#11192b] dark:hover:border-slate-700"
                       >
                         <span className={`flex h-8 w-8 items-center justify-center rounded-xl transition group-hover:scale-105 ${q.tone}`}>
                           <Icon className="h-4 w-4" />
                         </span>
-                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{q.label}</span>
+                        <div>
+                          <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">{q.label}</span>
+                          <span className="block text-[10px] text-slate-500 dark:text-slate-400">{q.sub}</span>
+                        </div>
                       </button>
                     );
                   })}
@@ -383,17 +393,29 @@ export default function App() {
             <section className="space-y-3">
               <div className="flex items-end justify-between">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">বিভাগীয় পদোন্নতি ট্র্যাক</h2>
-                <button onClick={() => go('exam')} className="text-xs font-semibold text-[#0e2444] hover:underline dark:text-amber-400">
+                <button onClick={() => go('exam')} className="cursor-pointer text-xs font-semibold text-[#0e2444] hover:underline dark:text-amber-400">
                   সব প্রশ্ন দেখুন →
                 </button>
               </div>
-              <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white md:grid md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-[#11192b]">
+              <div className="divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200 bg-white md:grid md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-[#11192b]">
                 {RANKS.map((r) => (
-                  <div key={r.id} className="p-5">
-                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{r.short}</p>
+                  <button
+                    type="button"
+                    key={r.id}
+                    onClick={() => {
+                      setRankFilter(r.short);
+                      setOnlySaved(false);
+                      go('exam');
+                    }}
+                    className="group cursor-pointer p-5 text-left transition hover:bg-slate-50/80 dark:hover:bg-slate-800/30"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{r.short}</p>
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#0e2444] dark:group-hover:text-amber-400" />
+                    </div>
                     <h3 className="mt-1 text-base font-bold text-slate-900 dark:text-white">{r.title}</h3>
                     <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{r.focus}</p>
-                  </div>
+                  </button>
                 ))}
               </div>
             </section>
@@ -823,10 +845,10 @@ export default function App() {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <div className="flex items-center gap-2.5">
-                <img src={`${import.meta.env.BASE_URL}logo-192.png?v=14`} alt="Logo" className="h-9 w-9 rounded-xl shadow-sm ring-1 ring-blue-200 dark:ring-blue-900" />
+                <img src={`${import.meta.env.BASE_URL}logo-192.png?v=14`} alt="Logo" className="h-9.5 w-9.5 rounded-xl shadow-sm ring-1 ring-blue-200 dark:ring-blue-900" />
                 <div>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">
-                    পুলিশ প্রস্তুতি <span className="text-[#b47b0e] dark:text-amber-400">প্রো</span>
+                  <p className="text-sm font-bold leading-snug text-slate-900 dark:text-white">
+                    বিডি পুলিশ <span className="text-[#b47b0e] dark:text-amber-400">প্রস্তুতি</span>
                   </p>
                   <p className="text-[11px] text-slate-500">নিয়োগ ও পদোন্নতি সহায়ক</p>
                 </div>
@@ -834,10 +856,17 @@ export default function App() {
               <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                 বাংলাদেশের পুলিশ নিয়োগ ও বিভাগীয় পদোন্নতি পরীক্ষার্থীদের জন্য পরিচ্ছন্ন, সম্পূর্ণ ফ্রি ও অফলাইন-সমর্থিত প্রস্তুতি মাধ্যম।
               </p>
+              <button
+                type="button"
+                onClick={() => setInstallOpen(true)}
+                className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <Download className="h-3.5 w-3.5" /> অ্যাপ ইনস্টল করুন
+              </button>
             </div>
 
             <div>
-              <h4 className="mb-3 text-xs font-bold text-slate-900 dark:text-white">সূচি</h4>
+              <h4 className="mb-3 text-xs font-bold text-slate-900 dark:text-white">দ্রুত সূচি</h4>
               <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                 {[
                   { label: 'নিয়োগ ও যোগ্যতা যাচাই', id: 'recruit' },
@@ -846,7 +875,7 @@ export default function App() {
                   { label: 'ড্রাফটিং ও সাজেশন PDF', id: 'draft' },
                 ].map((l) => (
                   <li key={l.id}>
-                    <button onClick={() => go(l.id)} className="inline-flex items-center gap-1 hover:text-[#0e2444] dark:hover:text-amber-400">
+                    <button onClick={() => go(l.id)} className="inline-flex cursor-pointer items-center gap-1 transition hover:text-[#0e2444] dark:hover:text-amber-400">
                       <ChevronRight className="h-3 w-3" /> {l.label}
                     </button>
                   </li>
@@ -857,10 +886,10 @@ export default function App() {
             <div>
               <h4 className="mb-3 text-xs font-bold text-slate-900 dark:text-white">যোগাযোগ</h4>
               <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
-                <a href="tel:+8801743507177" className="flex items-center gap-2 hover:text-[#0e2444] dark:hover:text-amber-400">
+                <a href="tel:+8801743507177" className="flex items-center gap-2 transition hover:text-[#0e2444] dark:hover:text-amber-400">
                   <Phone className="h-3.5 w-3.5" /> <span className="font-mono">01743-507177</span>
                 </a>
-                <a href="mailto:support@liveprep-bd.com" className="flex items-center gap-2 hover:text-[#0e2444] dark:hover:text-amber-400">
+                <a href="mailto:support@liveprep-bd.com" className="flex items-center gap-2 transition hover:text-[#0e2444] dark:hover:text-amber-400">
                   <Mail className="h-3.5 w-3.5" /> support@liveprep-bd.com
                 </a>
               </div>
@@ -878,7 +907,7 @@ export default function App() {
             <p>© ২০২৬–২০২৭ বিডি পুলিশ প্রস্তুতি (BD Police Prostuti)</p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200/80 px-2.5 py-1 text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <ArrowUp className="h-3 w-3" /> উপরে যান
             </button>
@@ -887,8 +916,8 @@ export default function App() {
       </footer>
 
       {/* Mobile Bottom Nav (iOS Safe-Area Ready) */}
-      <nav className="no-print pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-slate-200 bg-white/98 backdrop-blur-md md:hidden dark:border-slate-800 dark:bg-[#0e1628]/98">
-        <div className="grid grid-cols-5">
+      <nav className="no-print pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-slate-200/90 bg-white/95 shadow-[0_-4px_20px_rgba(15,23,42,0.05)] backdrop-blur-lg md:hidden dark:border-slate-800 dark:bg-[#0e1628]/95">
+        <div className="grid grid-cols-5 px-1 py-1">
           {NAV.map((n) => {
             const Icon = n.icon;
             const active = tab === n.id;
@@ -897,11 +926,12 @@ export default function App() {
                 type="button"
                 key={n.id}
                 onClick={() => go(n.id)}
-                className={`relative flex min-h-13 cursor-pointer flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-semibold transition active:scale-95 ${
-                  active ? 'text-[#0e2444] dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'
+                className={`relative flex min-h-12 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition active:scale-95 ${
+                  active
+                    ? 'bg-blue-50/90 text-[#0e2444] dark:bg-amber-400/10 dark:text-amber-400'
+                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
-                {active && <span className="absolute top-0 right-4 left-4 h-0.5 bg-[#0e2444] dark:bg-amber-400" />}
                 <Icon className="h-4.5 w-4.5" />
                 <span>{n.label}</span>
               </button>
