@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bd-police-prep-v20';
+const CACHE_NAME = 'bd-police-prep-v21';
 const CORE_ASSETS = ['./', './index.html', './favicon-32.png?v=14', './favicon.png?v=14', './logo-192.png?v=14', './logo-512.png?v=14', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

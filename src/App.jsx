@@ -36,6 +36,7 @@ import SuggestionPdfModal from './components/SuggestionPdfModal';
 import RecruitmentTab from './components/RecruitmentTab';
 import SearchDrawer from './components/SearchDrawer';
 import InstallModal from './components/InstallModal';
+import DutySprintCard from './components/DutySprintCard';
 
 const NAV = [
   { id: 'home', label: 'হোম', icon: Home },
@@ -388,6 +389,9 @@ export default function App() {
                 </div>
               </div>
             </section>
+
+            {/* Duty Break Rapid-Fire Quiz & Streak */}
+            <DutySprintCard />
 
             {/* Clean Editorial Promotion Ranks */}
             <section className="space-y-3">
@@ -812,7 +816,9 @@ export default function App() {
               <div>
                 <p className="text-[11px] font-semibold text-blue-800 dark:text-amber-400">A4 প্রিন্টেবল সাজেশন · সবার জন্য ফ্রি</p>
                 <h2 className="mt-0.5 text-lg font-bold text-slate-900 dark:text-white">সুপার কমন সাজেশন PDF</h2>
-                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">৩৩+ ধারা, ১০টি বিপি ফর্ম, ৩০টি MCQ ও ৮টি ড্রাফটিং নমুনা এক ফাইলে।</p>
+                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                  {POLICE_SECTIONS.length}টি ধারা, {BP_FORMS.length}টি বিপি ফর্ম, {POLICE_MCQS.length}টি MCQ ও {DRAFTING_GUIDES.length}টি ড্রাফটিং নমুনা এক ফাইলে।
+                </p>
               </div>
               <button
                 onClick={openPdfFull}
