@@ -276,10 +276,10 @@ export default function App() {
           <button onClick={() => go('home')} className="flex min-w-0 items-center gap-2.5 text-left focus:outline-none">
             <img src={`${import.meta.env.BASE_URL}logo-192.png?v=14`} alt="Logo" className="h-9.5 w-9.5 shrink-0 rounded-xl object-cover shadow-sm ring-1 ring-blue-200 dark:ring-blue-900" />
             <div className="min-w-0">
-              <h1 className="truncate text-[15px] font-bold leading-none text-slate-900 sm:text-base dark:text-white">
+              <h1 className="truncate text-[15px] font-bold leading-snug text-slate-900 sm:text-base dark:text-white">
                 বিডি পুলিশ <span className="text-[#b47b0e] dark:text-amber-400">প্রস্তুতি</span>
               </h1>
-              <p className="mt-1 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 নিয়োগ ও পদোন্নতি সহায়ক
               </p>
             </div>
@@ -362,12 +362,6 @@ export default function App() {
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0e2444] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#16345f] sm:w-auto dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
                   >
                     <Play className="h-4 w-4" /> পদোন্নতি পরীক্ষা শুরু
-                  </button>
-                  <button
-                    onClick={() => setInstallOpen(true)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-sm font-semibold text-[#0e2444] transition hover:bg-blue-100/80 sm:w-auto dark:border-blue-900/60 dark:bg-blue-950/30 dark:text-amber-300"
-                  >
-                    <Download className="h-4 w-4" /> অ্যাপ / APK
                   </button>
                 </div>
 
