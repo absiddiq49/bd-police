@@ -22,7 +22,7 @@ export default function InstallModal({ open, onClose, installPrompt, onInstall }
         <div className="flex items-start justify-between gap-2 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <div className="flex items-center gap-3">
             <img
-              src={`${import.meta.env.BASE_URL}logo-192.png?v=13`}
+              src={`${import.meta.env.BASE_URL}logo-192.png?v=14`}
               alt="Logo"
               className="h-11 w-11 rounded-xl shadow-sm ring-1 ring-amber-500/25"
             />
