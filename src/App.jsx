@@ -47,7 +47,7 @@ const NAV = [
 ];
 
 const LAW_FILTERS = ['সব', 'CrPC ১৮৯৮', 'Penal Code ১৮৬০', 'PRB ১৯৪৩', 'Evidence Act ১৮৭২', 'বিশেষ আইন'];
-const YEAR_FILTERS = ['সব', '২০২৫', '২০২৪', '২০২৩', '২০২২', '২০২১', '২০২০', '২০১৯'];
+const YEAR_FILTERS = ['সব', '২০২৬', '২০২৫', '২০২৪', '২০২৩', '২০২২', '২০২১', '২০২০', '২০১৯'];
 const RANK_FILTERS = ['সব', 'Constable → ASI', 'ASI → SI', 'SI → Inspector'];
 const OPT = ['ক', 'খ', 'গ', 'ঘ'];
 
